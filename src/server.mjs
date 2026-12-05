@@ -124,7 +124,7 @@ async function body(req) {
     if (bytes > 65536)
       throw new DomainError(
         "body_too_large",
-        "Maximum request size is64KiB.",
+        "Maximum request size is 64 KiB.",
         413,
       );
     text += chunk;
