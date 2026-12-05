@@ -8,6 +8,7 @@ const local = createOpenAICompatible({
 export default defineAgent({
   model: local(process.env.RELAYOPS_MODEL ?? "qwen3:1.7b"),
   modelContextWindowTokens: 16384,
+  modelOptions: { providerOptions: { local: { reasoningEffort: "none" } } },
   defaultTools: false,
   tool: false,
   limits: {
