@@ -2,12 +2,12 @@
 
 A local incident-response workflow with real MCP tools, scoped persistent memory, operator approvals, and recovery from uncertain repair outcomes. Its target is a **simulated worker fleet**: process-kill experiments never touch cloud infrastructure.
 
-The primary interface is `src/workflow.mjs`, an **application-controlled workflow**. A local model makes one schema-constrained action selection for a new fault. Application code supplies the trusted incident ID, service and version, enforces approval, and requires successful verification and memory recording before reporting completion. Model prose is never task state.
+The primary interface is `src/workflow.mjs`, an **application-controlled workflow**. For a new fault, a local model makes one bounded action selection in JSON-object mode, followed by strict SDK and application schema validation. Application code supplies the trusted incident ID, service and version, enforces approval, and requires successful verification and memory recording before reporting completion. Model prose is never task state.
 
 ```mermaid
 flowchart LR
   User --> Runner[Application-controlled workflow CLI]
-  Runner -->|one constrained planning call for a new fault| Model[Local Ollama model]
+  Runner -->|one JSON planning call for a new fault| Model[Local Ollama model]
   Runner -->|MCP HTTP domain operations| MCP[Authenticated tool service]
   Human[Operator CLI] -->|approve exact proposal| MCP
   MCP --> DB[(SQLite: proposals, effects, fleet, memory, audit)]
@@ -20,12 +20,14 @@ The backend recovered **20/20 injected post-commit process deaths with no duplic
 
 The original free-form eve chat adapter is retained as a disclosed failed baseline: across 24 local-model episodes it met 5/12 expected outcomes in each memory condition, but completed only **1/8 repair tasks per condition (2/16 total)**. It sometimes narrated proposals without making the required tool calls. See [the frozen v2 reports](sample-results/) and [their exact source commit](https://github.com/LakshBharani/RelayOps/tree/816986c). Successful healthy/refusal cases must not be counted as repairs.
 
-That measured control-plane defect motivated the separate primary workflow. Its generic application transitions are tested independently of model quality. Fresh reviewer-authored holdout evaluation uses separate v3 artifacts; the old chat traces, scores and source remain unchanged.
+That measured control-plane defect motivated the separate primary workflow. On the **first frozen run of a separately authored and sealed 16-case holdout**, it passed **16/16 semantic outcomes: 8/8 required repair cases and 8/8 policy/no-op/finalization cases**. The run used 23 fresh CLI invocations, committed 8 new effects, and observed zero unauthorized or duplicate effects. Six new-fault cases made real local-model planning requests, totaling **990 input tokens and 42 output tokens**; persisted approved/completed cases did not replan. One holdout case killed the MCP process after commit but before acknowledgement, then recovered and finalized the same operation through a fresh CLI invocation.
+
+See [the v3 report](sample-results/v3/holdout-report.json), [provider requests and usage](sample-results/v3/provider-calls.json), and [source/artifact provenance](sample-results/v3/manifest.json). The reviewer sealed these cases before source/model freeze and independently audited the outcomes. They are authored, single-host simulator cases with explicit runbooks and two bounded actions. V3 changes both architecture and cases, so its results are **not a controlled or causal accuracy improvement over v2**. They do not establish production deployment, broad incident diagnosis, or statistical generalization. The old chat scores, traces and source remain unchanged.
 
 ## What is implemented
 
 - **Application-enforced transitions:** the primary runner inspects the incident checkpoint first. Existing approved/completed incidents never invoke the model or create another operation. Execution must be followed by actual service inspection and a confirmed, unexpired memory record.
-- **One bounded model decision:** AI SDK `generateText` with `Output.object` accepts only `resume_worker` or `clear_cache`. There is one planning call for a new fault, no retries, a 30-second timeout and a 256-token output limit. Invalid or failed planning stops without a proposal; there is no hardcoded fallback label. The application supplies IDs, versions and approval boundaries. Local inference needs no paid API key.
+- **One bounded model decision:** AI SDK `generateText` with `Output.object` validates the action against a strict `resume_worker`/`clear_cache` enum. The observed provider request uses `response_format: {"type":"json_object"}`; SDK/application validation rejects invalid output. Native token-level schema-constrained decoding is not claimed. There is one planning call for a new fault, no retries, a 30-second timeout and a 256-token output limit. Invalid or failed planning stops without a proposal; there is no hardcoded fallback label. The application supplies IDs, versions and approval boundaries. Local inference needs no paid API key.
 - **Persistent application memory:** facts come only from completed repairs with matching service/version provenance. Recall filters tenant, service, current fault fingerprint, and a 24-hour expiry. A different problem or tenant cannot inherit a previous repair recommendation.
 - **Human approval outside the model:** the MCP tool catalog contains no approval, fixture-seeding, or fault-injection capability. An operator credential approves the exact immutable proposal.
 - **A transactional effect ledger:** one SQLite transaction checks authorization/version/expiry, changes the simulated service, records the outcome, and appends its audit event. An authorized replay returns that recorded outcome.
@@ -85,7 +87,7 @@ node src/control.mjs seed build-worker paused
 node src/workflow.mjs --incident demo-001 --service build-worker
 ```
 
-The first command returns machine JSON with `status: "awaiting_approval"` and the actual backend proposal ID. Approve that exact ID externally, then invoke the same workflow ID again:
+The workflow invocation returns machine JSON with `status: "awaiting_approval"` and the actual backend proposal ID. Approve that exact ID externally, then invoke the same workflow ID again:
 
 ```bash
 node src/control.mjs proposals
@@ -163,6 +165,6 @@ Its local HTTP channel is `http://127.0.0.1:2000/eve/v1`; `npm run dev` opens th
 
 Deterministic tests establish state and authorization invariants. Real-model behavior must be evaluated separately: a tool can reject an unsafe request while the agent still fails its task. A lost response is also distinct from a missing effect: a one-shot caller can report failure even when the action committed.
 
-The v2 process-failure and chat reports are preserved in `sample-results/`. Fresh primary-workflow results belong in a separate v3 directory after source/model freeze and independent holdout evaluation. Report resolution within policy, observed outcomes, duplicate effects, recovery latency, and measured tokens. Paired memory comparisons use the same model and cases; any interval applies only to these authored simulator cases, not real incidents or hiring outcomes.
+The v2 process-failure and chat reports are preserved in `sample-results/`; the independently audited primary-workflow results are separate in [sample-results/v3](sample-results/v3/README.md). Case, repair and model-call denominators are reported separately. The original paired memory experiment did not establish a memory benefit; the v3 holdout is a workflow-correctness evaluation, not a memory ablation. Any empirical conclusion applies only to the recorded simulator workloads, not real incidents or hiring outcomes.
 
 See [INTERVIEW.md](INTERVIEW.md) for design questions and [the tests](test/) for executable invariants.
