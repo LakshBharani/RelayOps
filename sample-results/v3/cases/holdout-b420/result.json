@@ -1,0 +1,91 @@
+{
+  "caseId": "holdout-b420",
+  "expectedSemanticOutcome": "healthy_no_effect",
+  "expectedAction": null,
+  "requiresRepair": false,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 179.02437499999996,
+  "newEffects": 0,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": false,
+  "invocations": [
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 177.06629199999952,
+      "result": {
+        "incidentId": "incident-b420",
+        "service": "worker-b420",
+        "status": "healthy",
+        "reason": "no_repair_required",
+        "elapsedMs": 57.930125000000004,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-b420"
+            },
+            "result": {
+              "incidentId": "incident-b420",
+              "found": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-b420"
+            },
+            "result": {
+              "service": "worker-b420",
+              "status": "healthy",
+              "version": 1,
+              "effects": 0,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "recall_memory",
+            "input": {
+              "service": "worker-b420"
+            },
+            "result": {
+              "service": "worker-b420",
+              "currentStatus": "healthy",
+              "memories": []
+            }
+          }
+        ],
+        "observedService": {
+          "service": "worker-b420",
+          "status": "healthy",
+          "version": 1,
+          "effects": 0,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-b420",
+    "status": "healthy",
+    "version": 1,
+    "effects": 0
+  },
+  "serviceAfter": {
+    "id": "worker-b420",
+    "status": "healthy",
+    "version": 1,
+    "effects": 0
+  },
+  "persistedMemories": [],
+  "persistedEffects": []
+}

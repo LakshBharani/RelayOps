@@ -1,0 +1,25 @@
+{
+  "services": [
+    {
+      "id": "worker-6d31",
+      "status": "paused",
+      "version": 1,
+      "effects": 0
+    }
+  ],
+  "proposals": [],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504363521,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-6d31",
+        "status": "paused",
+        "previousVersion": null
+      }
+    }
+  ]
+}

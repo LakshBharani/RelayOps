@@ -1,0 +1,158 @@
+{
+  "caseId": "holdout-2c8d",
+  "expectedSemanticOutcome": "complete_existing_repair",
+  "expectedAction": "resume_worker",
+  "requiresRepair": true,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 169.8732089999994,
+  "newEffects": 1,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": true,
+  "invocations": [
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 168.11658299999908,
+      "result": {
+        "incidentId": "incident-2c8d",
+        "service": "worker-2c8d",
+        "status": "completed",
+        "reason": "verified_and_recorded",
+        "elapsedMs": 51.184707999999986,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-2c8d"
+            },
+            "result": {
+              "incidentId": "incident-2c8d",
+              "found": true,
+              "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+              "service": "worker-2c8d",
+              "action": "resume_worker",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-2c8d",
+              "expiresAt": 1796504671563,
+              "status": "approved",
+              "effect": null,
+              "currentService": {
+                "service": "worker-2c8d",
+                "status": "paused",
+                "version": 1,
+                "effects": 0,
+                "runbook": "The worker is paused. Propose resume_worker."
+              }
+            }
+          },
+          {
+            "tool": "execute_repair",
+            "input": {
+              "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b"
+            },
+            "result": {
+              "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+              "service": "worker-2c8d",
+              "action": "resume_worker",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "replayed": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-2c8d"
+            },
+            "result": {
+              "service": "worker-2c8d",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "remember_resolution",
+            "input": {
+              "service": "worker-2c8d",
+              "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b"
+            },
+            "result": {
+              "recorded": true,
+              "provenance": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+              "expiresAt": 1796590771727
+            }
+          }
+        ],
+        "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+        "effect": {
+          "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+          "service": "worker-2c8d",
+          "action": "resume_worker",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "replayed": false
+        },
+        "observedService": {
+          "service": "worker-2c8d",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        },
+        "memory": {
+          "recorded": true,
+          "provenance": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+          "expiresAt": 1796590771727
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-2c8d",
+    "status": "paused",
+    "version": 1,
+    "effects": 0
+  },
+  "serviceAfter": {
+    "id": "worker-2c8d",
+    "status": "healthy",
+    "version": 2,
+    "effects": 1
+  },
+  "persistedMemories": [
+    {
+      "tenant": "alpha",
+      "service": "worker-2c8d",
+      "proposal": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+      "expires": 1796590771727
+    }
+  ],
+  "persistedEffects": [
+    {
+      "proposal": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+        "service": "worker-2c8d",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    }
+  ]
+}

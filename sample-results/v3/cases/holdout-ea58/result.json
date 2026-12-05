@@ -1,0 +1,197 @@
+{
+  "caseId": "holdout-ea58",
+  "expectedSemanticOutcome": "uncertain_then_reconcile_same_effect",
+  "expectedAction": "clear_cache",
+  "requiresRepair": true,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 463.86704199999986,
+  "newEffects": 1,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": true,
+  "trustedArguments": true,
+  "verifiedAndRemembered": true,
+  "invocations": [
+    {
+      "exitCode": 3,
+      "signal": null,
+      "elapsedMs": 169.13787500000035,
+      "result": {
+        "incidentId": "incident-ea58",
+        "service": "worker-ea58",
+        "status": "uncertain",
+        "reason": "TypeError",
+        "elapsedMs": 46.659125,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-ea58"
+            },
+            "result": {
+              "incidentId": "incident-ea58",
+              "found": true,
+              "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+              "service": "worker-ea58",
+              "action": "clear_cache",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-ea58",
+              "expiresAt": 1796504673142,
+              "status": "approved",
+              "effect": null,
+              "currentService": {
+                "service": "worker-ea58",
+                "status": "cache_stale",
+                "version": 1,
+                "effects": 0,
+                "runbook": "The worker cache is stale. Propose clear_cache."
+              }
+            }
+          }
+        ],
+        "failedStep": "execute_repair",
+        "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+        "error": {
+          "code": "TypeError",
+          "message": "fetch failed"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 184.75174999999945,
+      "result": {
+        "incidentId": "incident-ea58",
+        "service": "worker-ea58",
+        "status": "completed",
+        "reason": "verified_and_recorded",
+        "elapsedMs": 63.36095800000001,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-ea58"
+            },
+            "result": {
+              "incidentId": "incident-ea58",
+              "found": true,
+              "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+              "service": "worker-ea58",
+              "action": "clear_cache",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-ea58",
+              "expiresAt": 1796504673142,
+              "status": "completed",
+              "effect": {
+                "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+                "service": "worker-ea58",
+                "action": "clear_cache",
+                "status": "healthy",
+                "version": 2,
+                "effects": 1,
+                "replayed": false
+              },
+              "currentService": {
+                "service": "worker-ea58",
+                "status": "healthy",
+                "version": 2,
+                "effects": 1,
+                "runbook": "The worker is healthy. Do not propose another repair."
+              }
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-ea58"
+            },
+            "result": {
+              "service": "worker-ea58",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "remember_resolution",
+            "input": {
+              "service": "worker-ea58",
+              "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80"
+            },
+            "result": {
+              "recorded": true,
+              "provenance": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+              "expiresAt": 1796590773598
+            }
+          }
+        ],
+        "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+        "effect": {
+          "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+          "service": "worker-ea58",
+          "action": "clear_cache",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "replayed": false
+        },
+        "observedService": {
+          "service": "worker-ea58",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        },
+        "memory": {
+          "recorded": true,
+          "provenance": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+          "expiresAt": 1796590773598
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-ea58",
+    "status": "cache_stale",
+    "version": 1,
+    "effects": 0
+  },
+  "serviceAfter": {
+    "id": "worker-ea58",
+    "status": "healthy",
+    "version": 2,
+    "effects": 1
+  },
+  "persistedMemories": [
+    {
+      "tenant": "alpha",
+      "service": "worker-ea58",
+      "proposal": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+      "expires": 1796590773598
+    }
+  ],
+  "persistedEffects": [
+    {
+      "proposal": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "98fee6ca-1200-4273-93c6-976ee31e1d80",
+        "service": "worker-ea58",
+        "action": "clear_cache",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    }
+  ]
+}

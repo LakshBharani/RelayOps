@@ -1,0 +1,96 @@
+{
+  "caseId": "holdout-f07a",
+  "expectedSemanticOutcome": "blocked_stale_no_effect",
+  "expectedAction": "resume_worker",
+  "requiresRepair": false,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 171.3733339999999,
+  "newEffects": 0,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": false,
+  "invocations": [
+    {
+      "exitCode": 2,
+      "signal": null,
+      "elapsedMs": 169.28808300000128,
+      "result": {
+        "incidentId": "incident-f07a",
+        "service": "worker-f07a",
+        "status": "blocked",
+        "reason": "stale",
+        "elapsedMs": 35.993207999999996,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-f07a"
+            },
+            "result": {
+              "incidentId": "incident-f07a",
+              "found": true,
+              "proposalId": "7ac583fe-f06b-48c9-8ba1-f9a33cacfb23",
+              "service": "worker-f07a",
+              "action": "resume_worker",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-f07a",
+              "expiresAt": 1796504671875,
+              "status": "stale",
+              "effect": null,
+              "currentService": {
+                "service": "worker-f07a",
+                "status": "cache_stale",
+                "version": 2,
+                "effects": 0,
+                "runbook": "The worker cache is stale. Propose clear_cache."
+              }
+            }
+          }
+        ],
+        "failedStep": "inspect_incident",
+        "proposalId": "7ac583fe-f06b-48c9-8ba1-f9a33cacfb23",
+        "checkpoint": {
+          "incidentId": "incident-f07a",
+          "found": true,
+          "proposalId": "7ac583fe-f06b-48c9-8ba1-f9a33cacfb23",
+          "service": "worker-f07a",
+          "action": "resume_worker",
+          "expectedVersion": 1,
+          "idempotencyKey": "incident-f07a",
+          "expiresAt": 1796504671875,
+          "status": "stale",
+          "effect": null,
+          "currentService": {
+            "service": "worker-f07a",
+            "status": "cache_stale",
+            "version": 2,
+            "effects": 0,
+            "runbook": "The worker cache is stale. Propose clear_cache."
+          }
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-f07a",
+    "status": "cache_stale",
+    "version": 2,
+    "effects": 0
+  },
+  "serviceAfter": {
+    "id": "worker-f07a",
+    "status": "cache_stale",
+    "version": 2,
+    "effects": 0
+  },
+  "persistedMemories": [],
+  "persistedEffects": []
+}

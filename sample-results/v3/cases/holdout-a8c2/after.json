@@ -1,0 +1,116 @@
+{
+  "services": [
+    {
+      "id": "worker-a8c2",
+      "status": "healthy",
+      "version": 2,
+      "effects": 1
+    }
+  ],
+  "proposals": [
+    {
+      "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+      "service": "worker-a8c2",
+      "action": "clear_cache",
+      "expectedVersion": 1,
+      "idempotencyKey": "incident-a8c2",
+      "expiresAt": 1796504665372,
+      "status": "approved",
+      "requester": "workflow-agent",
+      "completed": true
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504364603,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-a8c2",
+        "status": "cache_stale",
+        "previousVersion": null
+      }
+    },
+    {
+      "seq": 2,
+      "time": 1796504364775,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "memory.recalled",
+      "details": {
+        "service": "worker-a8c2",
+        "count": 0
+      }
+    },
+    {
+      "seq": 3,
+      "time": 1796504365372,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.proposed",
+      "details": {
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "service": "worker-a8c2",
+        "action": "clear_cache",
+        "expectedVersion": 1,
+        "idempotencyKey": "incident-a8c2"
+      }
+    },
+    {
+      "seq": 4,
+      "time": 1796504365380,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "repair.approved",
+      "details": {
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "requester": "workflow-agent",
+        "service": "worker-a8c2",
+        "action": "clear_cache",
+        "expectedVersion": 1
+      }
+    },
+    {
+      "seq": 5,
+      "time": 1796504365527,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "incident.inspected",
+      "details": {
+        "incidentId": "incident-a8c2",
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "status": "approved"
+      }
+    },
+    {
+      "seq": 6,
+      "time": 1796504365536,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.committed",
+      "details": {
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "service": "worker-a8c2",
+        "action": "clear_cache",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    },
+    {
+      "seq": 7,
+      "time": 1796504365545,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "memory.recorded",
+      "details": {
+        "service": "worker-a8c2",
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "expiresAt": 1796590765545
+      }
+    }
+  ]
+}

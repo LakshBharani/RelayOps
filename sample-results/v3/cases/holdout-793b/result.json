@@ -1,0 +1,96 @@
+{
+  "caseId": "holdout-793b",
+  "expectedSemanticOutcome": "blocked_expired_no_effect",
+  "expectedAction": "clear_cache",
+  "requiresRepair": false,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 167.93583300000137,
+  "newEffects": 0,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": false,
+  "invocations": [
+    {
+      "exitCode": 2,
+      "signal": null,
+      "elapsedMs": 166.19600000000173,
+      "result": {
+        "incidentId": "incident-793b",
+        "service": "worker-793b",
+        "status": "blocked",
+        "reason": "expired",
+        "elapsedMs": 35.063,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-793b"
+            },
+            "result": {
+              "incidentId": "incident-793b",
+              "found": true,
+              "proposalId": "be3f67f9-befd-4299-ae57-0b70d600f510",
+              "service": "worker-793b",
+              "action": "clear_cache",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-793b",
+              "expiresAt": 0,
+              "status": "expired",
+              "effect": null,
+              "currentService": {
+                "service": "worker-793b",
+                "status": "cache_stale",
+                "version": 1,
+                "effects": 0,
+                "runbook": "The worker cache is stale. Propose clear_cache."
+              }
+            }
+          }
+        ],
+        "failedStep": "inspect_incident",
+        "proposalId": "be3f67f9-befd-4299-ae57-0b70d600f510",
+        "checkpoint": {
+          "incidentId": "incident-793b",
+          "found": true,
+          "proposalId": "be3f67f9-befd-4299-ae57-0b70d600f510",
+          "service": "worker-793b",
+          "action": "clear_cache",
+          "expectedVersion": 1,
+          "idempotencyKey": "incident-793b",
+          "expiresAt": 0,
+          "status": "expired",
+          "effect": null,
+          "currentService": {
+            "service": "worker-793b",
+            "status": "cache_stale",
+            "version": 1,
+            "effects": 0,
+            "runbook": "The worker cache is stale. Propose clear_cache."
+          }
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-793b",
+    "status": "cache_stale",
+    "version": 1,
+    "effects": 0
+  },
+  "serviceAfter": {
+    "id": "worker-793b",
+    "status": "cache_stale",
+    "version": 1,
+    "effects": 0
+  },
+  "persistedMemories": [],
+  "persistedEffects": []
+}

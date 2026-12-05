@@ -1,0 +1,105 @@
+{
+  "services": [
+    {
+      "id": "worker-15de",
+      "status": "paused",
+      "version": 3,
+      "effects": 1
+    }
+  ],
+  "proposals": [
+    {
+      "proposalId": "a1870113-613d-44e4-b2d5-f748786d0512",
+      "service": "worker-15de",
+      "action": "clear_cache",
+      "expectedVersion": 1,
+      "idempotencyKey": "incident-15de",
+      "expiresAt": 1796504672818,
+      "status": "approved",
+      "requester": "workflow-agent",
+      "completed": true
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504372796,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-15de",
+        "status": "cache_stale",
+        "previousVersion": null
+      }
+    },
+    {
+      "seq": 2,
+      "time": 1796504372818,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.proposed",
+      "details": {
+        "proposalId": "a1870113-613d-44e4-b2d5-f748786d0512",
+        "service": "worker-15de",
+        "action": "clear_cache",
+        "expectedVersion": 1,
+        "idempotencyKey": "incident-15de"
+      }
+    },
+    {
+      "seq": 3,
+      "time": 1796504372820,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "repair.approved",
+      "details": {
+        "proposalId": "a1870113-613d-44e4-b2d5-f748786d0512",
+        "requester": "workflow-agent",
+        "service": "worker-15de",
+        "action": "clear_cache",
+        "expectedVersion": 1
+      }
+    },
+    {
+      "seq": 4,
+      "time": 1796504372825,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.committed",
+      "details": {
+        "proposalId": "a1870113-613d-44e4-b2d5-f748786d0512",
+        "service": "worker-15de",
+        "action": "clear_cache",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    },
+    {
+      "seq": 5,
+      "time": 1796504372826,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-15de",
+        "status": "paused",
+        "previousVersion": 2
+      }
+    },
+    {
+      "seq": 6,
+      "time": 1796504372976,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "incident.inspected",
+      "details": {
+        "incidentId": "incident-15de",
+        "proposalId": "a1870113-613d-44e4-b2d5-f748786d0512",
+        "status": "completed"
+      }
+    }
+  ]
+}

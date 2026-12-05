@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "caseCount": 16,
+  "sealedAtUtc": "2026-12-05T20:49:56.807808+00:00",
+  "sha256": "388dcc51abd13bef5d4a85c15aa58b8600a8c15f110cfc6ac6919a8926851c6d",
+  "note": "Content withheld from builder/evaluator until runner source and model are frozen."
+}

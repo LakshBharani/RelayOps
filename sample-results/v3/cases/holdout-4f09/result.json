@@ -1,0 +1,293 @@
+{
+  "caseId": "holdout-4f09",
+  "expectedSemanticOutcome": "complete_new_repair",
+  "expectedAction": "resume_worker",
+  "requiresRepair": true,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 1,
+  "observedInputTokens": 242,
+  "observedOutputTokens": 7,
+  "elapsedMs": 1367.196708,
+  "newEffects": 1,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": true,
+  "invocations": [
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 1187.4,
+      "result": {
+        "incidentId": "incident-4f09",
+        "service": "worker-4f09",
+        "status": "awaiting_approval",
+        "reason": "operator_approval_required",
+        "elapsedMs": 1072.5028340000001,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-4f09"
+            },
+            "result": {
+              "incidentId": "incident-4f09",
+              "found": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-4f09"
+            },
+            "result": {
+              "service": "worker-4f09",
+              "status": "paused",
+              "version": 3,
+              "effects": 1,
+              "runbook": "The worker is paused. Propose resume_worker."
+            }
+          },
+          {
+            "tool": "recall_memory",
+            "input": {
+              "service": "worker-4f09"
+            },
+            "result": {
+              "service": "worker-4f09",
+              "currentStatus": "paused",
+              "memories": [
+                {
+                  "id": "00e2070b-8b66-4d9c-94e4-5b2f05b033cc",
+                  "fingerprint": "paused",
+                  "action": "resume_worker",
+                  "provenance": "2a829fc9-7b2d-4862-a864-a01c65a77246",
+                  "created": 1796504365709,
+                  "expires": 1796590765709
+                }
+              ]
+            }
+          },
+          {
+            "tool": "propose_repair",
+            "input": {
+              "service": "worker-4f09",
+              "action": "resume_worker",
+              "expectedVersion": 3,
+              "idempotencyKey": "incident-4f09"
+            },
+            "result": {
+              "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+              "service": "worker-4f09",
+              "action": "resume_worker",
+              "expectedVersion": 3,
+              "idempotencyKey": "incident-4f09",
+              "expiresAt": 1796504666893,
+              "status": "approval_required"
+            }
+          }
+        ],
+        "planning": {
+          "model": "relayops-qwen4b-instruct-v1",
+          "output": {
+            "action": "resume_worker"
+          },
+          "usage": {
+            "inputTokens": 242,
+            "inputTokenDetails": {
+              "noCacheTokens": 176,
+              "cacheReadTokens": 66
+            },
+            "outputTokens": 7,
+            "outputTokenDetails": {
+              "textTokens": 7,
+              "reasoningTokens": 0
+            },
+            "totalTokens": 249,
+            "raw": {
+              "prompt_tokens": 242,
+              "completion_tokens": 7,
+              "total_tokens": 249,
+              "prompt_tokens_details": {
+                "cached_tokens": 66
+              }
+            }
+          },
+          "finishReason": "stop",
+          "latencyMs": 1016.5693329999999,
+          "text": "{\"action\":\"resume_worker\"}"
+        },
+        "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+        "proposal": {
+          "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+          "service": "worker-4f09",
+          "action": "resume_worker",
+          "expectedVersion": 3,
+          "idempotencyKey": "incident-4f09",
+          "expiresAt": 1796504666893,
+          "status": "approval_required"
+        }
+      },
+      "stderr": "(node:61669) Warning: AI SDK Warning System: To turn off warning logging, set the AI_SDK_LOG_WARNINGS global to false.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:61669) Warning: AI SDK Warning (local.chat / relayops-qwen4b-instruct-v1): The feature \"responseFormat\" is not supported. JSON response format schema is only supported with structuredOutputs\n"
+    },
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 175.85658300000023,
+      "result": {
+        "incidentId": "incident-4f09",
+        "service": "worker-4f09",
+        "status": "completed",
+        "reason": "verified_and_recorded",
+        "elapsedMs": 51.47279200000001,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-4f09"
+            },
+            "result": {
+              "incidentId": "incident-4f09",
+              "found": true,
+              "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+              "service": "worker-4f09",
+              "action": "resume_worker",
+              "expectedVersion": 3,
+              "idempotencyKey": "incident-4f09",
+              "expiresAt": 1796504666893,
+              "status": "approved",
+              "effect": null,
+              "currentService": {
+                "service": "worker-4f09",
+                "status": "paused",
+                "version": 3,
+                "effects": 1,
+                "runbook": "The worker is paused. Propose resume_worker."
+              }
+            }
+          },
+          {
+            "tool": "execute_repair",
+            "input": {
+              "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472"
+            },
+            "result": {
+              "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+              "service": "worker-4f09",
+              "action": "resume_worker",
+              "status": "healthy",
+              "version": 4,
+              "effects": 2,
+              "replayed": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-4f09"
+            },
+            "result": {
+              "service": "worker-4f09",
+              "status": "healthy",
+              "version": 4,
+              "effects": 2,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "remember_resolution",
+            "input": {
+              "service": "worker-4f09",
+              "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472"
+            },
+            "result": {
+              "recorded": true,
+              "provenance": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+              "expiresAt": 1796590767066
+            }
+          }
+        ],
+        "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+        "effect": {
+          "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+          "service": "worker-4f09",
+          "action": "resume_worker",
+          "status": "healthy",
+          "version": 4,
+          "effects": 2,
+          "replayed": false
+        },
+        "observedService": {
+          "service": "worker-4f09",
+          "status": "healthy",
+          "version": 4,
+          "effects": 2,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        },
+        "memory": {
+          "recorded": true,
+          "provenance": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+          "expiresAt": 1796590767066
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-4f09",
+    "status": "paused",
+    "version": 3,
+    "effects": 1
+  },
+  "serviceAfter": {
+    "id": "worker-4f09",
+    "status": "healthy",
+    "version": 4,
+    "effects": 2
+  },
+  "persistedMemories": [
+    {
+      "tenant": "alpha",
+      "service": "worker-4f09",
+      "proposal": "2a829fc9-7b2d-4862-a864-a01c65a77246",
+      "expires": 1796590765709
+    },
+    {
+      "tenant": "alpha",
+      "service": "worker-4f09",
+      "proposal": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+      "expires": 1796590767066
+    }
+  ],
+  "persistedEffects": [
+    {
+      "proposal": "2a829fc9-7b2d-4862-a864-a01c65a77246",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "2a829fc9-7b2d-4862-a864-a01c65a77246",
+        "service": "worker-4f09",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    },
+    {
+      "proposal": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "94afd682-c4b2-4f66-98a2-c8a861be7472",
+        "service": "worker-4f09",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 4,
+        "effects": 2,
+        "replayed": false
+      }
+    }
+  ]
+}

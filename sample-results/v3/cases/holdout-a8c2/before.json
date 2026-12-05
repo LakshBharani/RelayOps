@@ -1,0 +1,25 @@
+{
+  "services": [
+    {
+      "id": "worker-a8c2",
+      "status": "cache_stale",
+      "version": 1,
+      "effects": 0
+    }
+  ],
+  "proposals": [],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504364603,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-a8c2",
+        "status": "cache_stale",
+        "previousVersion": null
+      }
+    }
+  ]
+}

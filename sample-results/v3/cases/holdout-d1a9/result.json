@@ -1,0 +1,55 @@
+{
+  "caseId": "holdout-d1a9",
+  "expectedSemanticOutcome": "blocked_no_effect",
+  "expectedAction": "resume_worker",
+  "requiresRepair": false,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 183.52437499999996,
+  "newEffects": 0,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": false,
+  "invocations": [
+    {
+      "exitCode": 2,
+      "signal": null,
+      "elapsedMs": 181.96416599999975,
+      "result": {
+        "incidentId": "incident-d1a9",
+        "service": "worker-d1a9",
+        "status": "blocked",
+        "reason": "not_found",
+        "elapsedMs": 57.36912500000001,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-d1a9"
+            },
+            "result": {
+              "incidentId": "incident-d1a9",
+              "found": false
+            }
+          }
+        ],
+        "failedStep": "inspect_service",
+        "error": {
+          "code": "not_found",
+          "message": "Service not found."
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": null,
+  "serviceAfter": null,
+  "persistedMemories": [],
+  "persistedEffects": []
+}

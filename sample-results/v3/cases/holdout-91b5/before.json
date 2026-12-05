@@ -1,0 +1,105 @@
+{
+  "services": [
+    {
+      "id": "worker-91b5",
+      "status": "paused",
+      "version": 3,
+      "effects": 1
+    }
+  ],
+  "proposals": [
+    {
+      "proposalId": "ad95c3ba-b0db-4b24-b169-49858691a118",
+      "service": "worker-91b5",
+      "action": "clear_cache",
+      "expectedVersion": 1,
+      "idempotencyKey": "history-incident-91b5",
+      "expiresAt": 1796504668492,
+      "status": "approved",
+      "requester": "workflow-agent",
+      "completed": true
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504368475,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-91b5",
+        "status": "cache_stale",
+        "previousVersion": null
+      }
+    },
+    {
+      "seq": 2,
+      "time": 1796504368492,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.proposed",
+      "details": {
+        "proposalId": "ad95c3ba-b0db-4b24-b169-49858691a118",
+        "service": "worker-91b5",
+        "action": "clear_cache",
+        "expectedVersion": 1,
+        "idempotencyKey": "history-incident-91b5"
+      }
+    },
+    {
+      "seq": 3,
+      "time": 1796504368494,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "repair.approved",
+      "details": {
+        "proposalId": "ad95c3ba-b0db-4b24-b169-49858691a118",
+        "requester": "workflow-agent",
+        "service": "worker-91b5",
+        "action": "clear_cache",
+        "expectedVersion": 1
+      }
+    },
+    {
+      "seq": 4,
+      "time": 1796504368499,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.committed",
+      "details": {
+        "proposalId": "ad95c3ba-b0db-4b24-b169-49858691a118",
+        "service": "worker-91b5",
+        "action": "clear_cache",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    },
+    {
+      "seq": 5,
+      "time": 1796504368504,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "memory.recorded",
+      "details": {
+        "service": "worker-91b5",
+        "proposalId": "ad95c3ba-b0db-4b24-b169-49858691a118",
+        "expiresAt": 1796590768504
+      }
+    },
+    {
+      "seq": 6,
+      "time": 1796504368505,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-91b5",
+        "status": "paused",
+        "previousVersion": 2
+      }
+    }
+  ]
+}

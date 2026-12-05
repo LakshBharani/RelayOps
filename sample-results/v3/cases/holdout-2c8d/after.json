@@ -1,0 +1,105 @@
+{
+  "services": [
+    {
+      "id": "worker-2c8d",
+      "status": "healthy",
+      "version": 2,
+      "effects": 1
+    }
+  ],
+  "proposals": [
+    {
+      "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+      "service": "worker-2c8d",
+      "action": "resume_worker",
+      "expectedVersion": 1,
+      "idempotencyKey": "incident-2c8d",
+      "expiresAt": 1796504671563,
+      "status": "approved",
+      "requester": "workflow-agent",
+      "completed": true
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504371542,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-2c8d",
+        "status": "paused",
+        "previousVersion": null
+      }
+    },
+    {
+      "seq": 2,
+      "time": 1796504371563,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.proposed",
+      "details": {
+        "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+        "service": "worker-2c8d",
+        "action": "resume_worker",
+        "expectedVersion": 1,
+        "idempotencyKey": "incident-2c8d"
+      }
+    },
+    {
+      "seq": 3,
+      "time": 1796504371566,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "repair.approved",
+      "details": {
+        "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+        "requester": "workflow-agent",
+        "service": "worker-2c8d",
+        "action": "resume_worker",
+        "expectedVersion": 1
+      }
+    },
+    {
+      "seq": 4,
+      "time": 1796504371709,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "incident.inspected",
+      "details": {
+        "incidentId": "incident-2c8d",
+        "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+        "status": "approved"
+      }
+    },
+    {
+      "seq": 5,
+      "time": 1796504371717,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.committed",
+      "details": {
+        "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+        "service": "worker-2c8d",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    },
+    {
+      "seq": 6,
+      "time": 1796504371727,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "memory.recorded",
+      "details": {
+        "service": "worker-2c8d",
+        "proposalId": "ff7d8b5b-f586-4de0-8b34-9649253b118b",
+        "expiresAt": 1796590771727
+      }
+    }
+  ]
+}

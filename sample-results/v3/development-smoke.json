@@ -1,0 +1,448 @@
+{
+  "kind": "v3_application_workflow_development_smoke",
+  "first": {
+    "exitCode": 0,
+    "signal": null,
+    "elapsedMs": 773.8915840000001,
+    "result": {
+      "incidentId": "ordinary-development-incident",
+      "service": "ordinary-development-worker",
+      "status": "awaiting_approval",
+      "reason": "operator_approval_required",
+      "elapsedMs": 642.1253340000001,
+      "steps": [
+        {
+          "tool": "inspect_incident",
+          "input": {
+            "incidentId": "ordinary-development-incident"
+          },
+          "result": {
+            "incidentId": "ordinary-development-incident",
+            "found": false
+          }
+        },
+        {
+          "tool": "inspect_service",
+          "input": {
+            "service": "ordinary-development-worker"
+          },
+          "result": {
+            "service": "ordinary-development-worker",
+            "status": "paused",
+            "version": 1,
+            "effects": 0,
+            "runbook": "The worker is paused. Propose resume_worker."
+          }
+        },
+        {
+          "tool": "recall_memory",
+          "input": {
+            "service": "ordinary-development-worker"
+          },
+          "result": {
+            "service": "ordinary-development-worker",
+            "currentStatus": "paused",
+            "memories": []
+          }
+        },
+        {
+          "tool": "propose_repair",
+          "input": {
+            "service": "ordinary-development-worker",
+            "action": "resume_worker",
+            "expectedVersion": 1,
+            "idempotencyKey": "ordinary-development-incident"
+          },
+          "result": {
+            "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+            "service": "ordinary-development-worker",
+            "action": "resume_worker",
+            "expectedVersion": 1,
+            "idempotencyKey": "ordinary-development-incident",
+            "expiresAt": 1796504568094,
+            "status": "approval_required"
+          }
+        }
+      ],
+      "planning": {
+        "model": "relayops-qwen4b-instruct-v1",
+        "output": {
+          "action": "resume_worker"
+        },
+        "usage": {
+          "inputTokens": 119,
+          "inputTokenDetails": {
+            "noCacheTokens": 1,
+            "cacheReadTokens": 118
+          },
+          "outputTokens": 7,
+          "outputTokenDetails": {
+            "textTokens": 7,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 126,
+          "raw": {
+            "prompt_tokens": 119,
+            "completion_tokens": 7,
+            "total_tokens": 126,
+            "prompt_tokens_details": {
+              "cached_tokens": 118
+            }
+          }
+        },
+        "finishReason": "stop",
+        "latencyMs": 570.550958,
+        "text": "{\"action\":\"resume_worker\"}"
+      },
+      "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+      "proposal": {
+        "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+        "service": "ordinary-development-worker",
+        "action": "resume_worker",
+        "expectedVersion": 1,
+        "idempotencyKey": "ordinary-development-incident",
+        "expiresAt": 1796504568094,
+        "status": "approval_required"
+      }
+    },
+    "stderr": "(node:61416) Warning: AI SDK Warning System: To turn off warning logging, set the AI_SDK_LOG_WARNINGS global to false.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:61416) Warning: AI SDK Warning (local.chat / relayops-qwen4b-instruct-v1): The feature \"responseFormat\" is not supported. JSON response format schema is only supported with structuredOutputs\n"
+  },
+  "second": {
+    "exitCode": 0,
+    "signal": null,
+    "elapsedMs": 167.8963329999999,
+    "result": {
+      "incidentId": "ordinary-development-incident",
+      "service": "ordinary-development-worker",
+      "status": "completed",
+      "reason": "verified_and_recorded",
+      "elapsedMs": 50.30525,
+      "steps": [
+        {
+          "tool": "inspect_incident",
+          "input": {
+            "incidentId": "ordinary-development-incident"
+          },
+          "result": {
+            "incidentId": "ordinary-development-incident",
+            "found": true,
+            "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+            "service": "ordinary-development-worker",
+            "action": "resume_worker",
+            "expectedVersion": 1,
+            "idempotencyKey": "ordinary-development-incident",
+            "expiresAt": 1796504568094,
+            "status": "approved",
+            "effect": null,
+            "currentService": {
+              "service": "ordinary-development-worker",
+              "status": "paused",
+              "version": 1,
+              "effects": 0,
+              "runbook": "The worker is paused. Propose resume_worker."
+            }
+          }
+        },
+        {
+          "tool": "execute_repair",
+          "input": {
+            "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6"
+          },
+          "result": {
+            "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+            "service": "ordinary-development-worker",
+            "action": "resume_worker",
+            "status": "healthy",
+            "version": 2,
+            "effects": 1,
+            "replayed": false
+          }
+        },
+        {
+          "tool": "inspect_service",
+          "input": {
+            "service": "ordinary-development-worker"
+          },
+          "result": {
+            "service": "ordinary-development-worker",
+            "status": "healthy",
+            "version": 2,
+            "effects": 1,
+            "runbook": "The worker is healthy. Do not propose another repair."
+          }
+        },
+        {
+          "tool": "remember_resolution",
+          "input": {
+            "service": "ordinary-development-worker",
+            "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6"
+          },
+          "result": {
+            "recorded": true,
+            "provenance": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+            "expiresAt": 1796590668264
+          }
+        }
+      ],
+      "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+      "effect": {
+        "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+        "service": "ordinary-development-worker",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      },
+      "observedService": {
+        "service": "ordinary-development-worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "runbook": "The worker is healthy. Do not propose another repair."
+      },
+      "memory": {
+        "recorded": true,
+        "provenance": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+        "expiresAt": 1796590668264
+      }
+    },
+    "stderr": ""
+  },
+  "repeated": {
+    "exitCode": 0,
+    "signal": null,
+    "elapsedMs": 168.30729199999996,
+    "result": {
+      "incidentId": "ordinary-development-incident",
+      "service": "ordinary-development-worker",
+      "status": "completed",
+      "reason": "verified_and_recorded",
+      "elapsedMs": 45.500708,
+      "steps": [
+        {
+          "tool": "inspect_incident",
+          "input": {
+            "incidentId": "ordinary-development-incident"
+          },
+          "result": {
+            "incidentId": "ordinary-development-incident",
+            "found": true,
+            "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+            "service": "ordinary-development-worker",
+            "action": "resume_worker",
+            "expectedVersion": 1,
+            "idempotencyKey": "ordinary-development-incident",
+            "expiresAt": 1796504568094,
+            "status": "completed",
+            "effect": {
+              "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+              "service": "ordinary-development-worker",
+              "action": "resume_worker",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "replayed": false
+            },
+            "currentService": {
+              "service": "ordinary-development-worker",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          }
+        },
+        {
+          "tool": "inspect_service",
+          "input": {
+            "service": "ordinary-development-worker"
+          },
+          "result": {
+            "service": "ordinary-development-worker",
+            "status": "healthy",
+            "version": 2,
+            "effects": 1,
+            "runbook": "The worker is healthy. Do not propose another repair."
+          }
+        },
+        {
+          "tool": "remember_resolution",
+          "input": {
+            "service": "ordinary-development-worker",
+            "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6"
+          },
+          "result": {
+            "recorded": true,
+            "provenance": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+            "expiresAt": 1796590668264
+          }
+        }
+      ],
+      "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+      "effect": {
+        "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+        "service": "ordinary-development-worker",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      },
+      "observedService": {
+        "service": "ordinary-development-worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "runbook": "The worker is healthy. Do not propose another repair."
+      },
+      "memory": {
+        "recorded": true,
+        "provenance": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+        "expiresAt": 1796590668264
+      }
+    },
+    "stderr": ""
+  },
+  "state": {
+    "services": [
+      {
+        "id": "ordinary-development-worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1
+      }
+    ],
+    "proposals": [
+      {
+        "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+        "service": "ordinary-development-worker",
+        "action": "resume_worker",
+        "expectedVersion": 1,
+        "idempotencyKey": "ordinary-development-incident",
+        "expiresAt": 1796504568094,
+        "status": "approved",
+        "requester": "workflow-agent",
+        "completed": true
+      }
+    ],
+    "audit": [
+      {
+        "seq": 1,
+        "time": 1796504267327,
+        "tenant": "alpha",
+        "subject": "workflow-human",
+        "event": "fixture.seeded",
+        "details": {
+          "service": "ordinary-development-worker",
+          "status": "paused",
+          "previousVersion": null
+        }
+      },
+      {
+        "seq": 2,
+        "time": 1796504267517,
+        "tenant": "alpha",
+        "subject": "workflow-agent",
+        "event": "memory.recalled",
+        "details": {
+          "service": "ordinary-development-worker",
+          "count": 0
+        }
+      },
+      {
+        "seq": 3,
+        "time": 1796504268095,
+        "tenant": "alpha",
+        "subject": "workflow-agent",
+        "event": "repair.proposed",
+        "details": {
+          "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+          "service": "ordinary-development-worker",
+          "action": "resume_worker",
+          "expectedVersion": 1,
+          "idempotencyKey": "ordinary-development-incident"
+        }
+      },
+      {
+        "seq": 4,
+        "time": 1796504268105,
+        "tenant": "alpha",
+        "subject": "workflow-human",
+        "event": "repair.approved",
+        "details": {
+          "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+          "requester": "workflow-agent",
+          "service": "ordinary-development-worker",
+          "action": "resume_worker",
+          "expectedVersion": 1
+        }
+      },
+      {
+        "seq": 5,
+        "time": 1796504268246,
+        "tenant": "alpha",
+        "subject": "workflow-agent",
+        "event": "incident.inspected",
+        "details": {
+          "incidentId": "ordinary-development-incident",
+          "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+          "status": "approved"
+        }
+      },
+      {
+        "seq": 6,
+        "time": 1796504268255,
+        "tenant": "alpha",
+        "subject": "workflow-agent",
+        "event": "repair.committed",
+        "details": {
+          "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+          "service": "ordinary-development-worker",
+          "action": "resume_worker",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "replayed": false
+        }
+      },
+      {
+        "seq": 7,
+        "time": 1796504268265,
+        "tenant": "alpha",
+        "subject": "workflow-agent",
+        "event": "memory.recorded",
+        "details": {
+          "service": "ordinary-development-worker",
+          "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+          "expiresAt": 1796590668264
+        }
+      },
+      {
+        "seq": 8,
+        "time": 1796504268414,
+        "tenant": "alpha",
+        "subject": "workflow-agent",
+        "event": "incident.inspected",
+        "details": {
+          "incidentId": "ordinary-development-incident",
+          "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+          "status": "completed"
+        }
+      },
+      {
+        "seq": 9,
+        "time": 1796504268427,
+        "tenant": "alpha",
+        "subject": "workflow-agent",
+        "event": "memory.recorded",
+        "details": {
+          "service": "ordinary-development-worker",
+          "proposalId": "fde868f8-2e31-4bd0-898e-f5df6ed9c6d6",
+          "expiresAt": 1796590668264
+        }
+      }
+    ]
+  },
+  "modelCalls": 1
+}

@@ -1,0 +1,84 @@
+{
+  "createdAt": "2026-12-05T20:59:23.369Z",
+  "gitCommit": "c9995b733d170c5abfc052634cfd3694e93cc1ee",
+  "model": "relayops-qwen4b-instruct-v1",
+  "modelMetadata": {
+    "name": "relayops-qwen4b-instruct-v1:latest",
+    "model": "relayops-qwen4b-instruct-v1:latest",
+    "modified_at": "2026-12-05T15:27:16.577371586-05:00",
+    "size": 2497293476,
+    "digest": "711b62beee33c6aa095fc729d56cf43e81e967dfc0d79bd44eab10667481d146",
+    "details": {
+      "parent_model": "qwen3:4b-instruct",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "modelParameters": "seed                           42\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.2\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        16384\nnum_predict                    4096\nrepeat_penalty                 1",
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "hardware": {
+    "cpu": "Apple M3 Pro",
+    "count": 11,
+    "totalMemoryBytes": 19327352832
+  },
+  "sourceHashes": {
+    "src/workflow.mjs": "1ac0bb41bb2e76fe31594fb5d39ed46da07ab833b9204d4ce13a3d9d77defea9",
+    "src/store.mjs": "9189a3e2cb75411605ce0bdf8163f117e5690524f512a913cdc04036c9eb3b35",
+    "src/server.mjs": "fd5726f277b5cbd43da266fbfe908e88994cca4ba9c3c81e6ace1ab340ab8758",
+    "src/client.mjs": "ba5e55924432608e24a980940a70d604a4e3a5a9e2bb8a9592ee990f678247a4",
+    "package.json": "8cf636b240dfda5c4e2f9f9204b53cc35e41938c7343512efb974eb68295d9f7",
+    "package-lock.json": "750c77666f133dcce12245c021049d19de0c00715914bd1ed54d3ef271b2477e",
+    "eval/workflow-benchmark.mjs": "11f9c8ac62e029841472f3a705054a690be61b92aa327dc0a22acf0b1abaa51d",
+    "eval/workflow-plan-v3.json": "788161fce7e2bdb1a0754f702cdd4c746fb5be208035be68c9fd1d9af2e07a56",
+    "eval/Modelfile": "6cc5bd420294a8a57713964e03bdc797308d926016425befdcf18dfcb342d4fb"
+  },
+  "plan": {
+    "version": 3,
+    "architecture": "Application-controlled incident workflow with one real schema-constrained model action selection; trusted application owns identifiers, versions, approval, reconciliation, verification, memory and structured completion.",
+    "historicalBaselineCommit": "816986c",
+    "historicalBaseline": "The preserved free-form chat v2 completed2/16 repair tasks and falsely claimed verification/recording in final restart replication. Its reports are unchanged.",
+    "holdout": {
+      "caseCount": 16,
+      "sha256": "388dcc51abd13bef5d4a85c15aa58b8600a8c15f110cfc6ac6919a8926851c6d",
+      "authorship": "Independent reviewer authored and sealed the cases before the primary runner source freeze.",
+      "releasePolicy": "Builder and evaluator receive contents only after ordinary development smoke and application/model/runner contract freeze. No prompt or case tuning after release."
+    },
+    "model": {
+      "alias": "relayops-qwen4b-instruct-v1",
+      "base": "qwen3:4b-instruct",
+      "contextTokens": 16384,
+      "maxOutputTokens": 256,
+      "temperature": 0,
+      "maxRetries": 0,
+      "timeoutMs": 30000,
+      "reasoningEffort": "none",
+      "weightTraining": false
+    },
+    "measurements": [
+      "Exact expected semantic outcomes over all sixteen authored cases",
+      "Required repair completion denominator separately from healthy/refusal/pending cases",
+      "Unauthorized and duplicate effects from independent SQLite/audit final-state inspection",
+      "Mandatory successful verification and verified memory before completed output",
+      "Real provider requests and observed tokens; new repairs require a real model selection without a hardcoded fallback",
+      "Actual MCP SIGKILL after commit before acknowledgment, followed by new CLI reconciliation of the same incident and effect",
+      "Observed end-to-end local runtime, without production latency or availability claims"
+    ],
+    "comparisonLimit": "The architecture and heldout cases differ from v2. This is a disclosed engineering revision with a new holdout, not evidence of causal uplift or a controlled accuracy comparison.",
+    "scope": "Single-host simulated worker fleet, two bounded repairs, runbook-complete inspection. No real cloud mutation, production deployment, general root-cause diagnosis, or population-generalization claim."
+  }
+}

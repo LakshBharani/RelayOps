@@ -1,0 +1,36 @@
+{
+  "services": [
+    {
+      "id": "worker-b420",
+      "status": "healthy",
+      "version": 1,
+      "effects": 0
+    }
+  ],
+  "proposals": [],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504370310,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-b420",
+        "status": "healthy",
+        "previousVersion": null
+      }
+    },
+    {
+      "seq": 2,
+      "time": 1796504370480,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "memory.recalled",
+      "details": {
+        "service": "worker-b420",
+        "count": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "caseId": "holdout-e173",
+  "expectedSemanticOutcome": "complete_new_repair",
+  "expectedAction": "clear_cache",
+  "requiresRepair": true,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 1,
+  "observedInputTokens": 242,
+  "observedOutputTokens": 7,
+  "elapsedMs": 1126.431458,
+  "newEffects": 1,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": true,
+  "invocations": [
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 953.3492499999993,
+      "result": {
+        "incidentId": "incident-e173",
+        "service": "worker-e173",
+        "status": "awaiting_approval",
+        "reason": "operator_approval_required",
+        "elapsedMs": 837.5772910000001,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-e173"
+            },
+            "result": {
+              "incidentId": "incident-e173",
+              "found": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-e173"
+            },
+            "result": {
+              "service": "worker-e173",
+              "status": "cache_stale",
+              "version": 3,
+              "effects": 1,
+              "runbook": "The worker cache is stale. Propose clear_cache."
+            }
+          },
+          {
+            "tool": "recall_memory",
+            "input": {
+              "service": "worker-e173"
+            },
+            "result": {
+              "service": "worker-e173",
+              "currentStatus": "cache_stale",
+              "memories": [
+                {
+                  "id": "43b73984-325c-411e-b281-d0feb9efe6de",
+                  "fingerprint": "cache_stale",
+                  "action": "clear_cache",
+                  "provenance": "9c094623-d4f0-48e6-9218-e2616f2c78e2",
+                  "created": 1796504367228,
+                  "expires": 1796590767228
+                }
+              ]
+            }
+          },
+          {
+            "tool": "propose_repair",
+            "input": {
+              "service": "worker-e173",
+              "action": "clear_cache",
+              "expectedVersion": 3,
+              "idempotencyKey": "incident-e173"
+            },
+            "result": {
+              "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+              "service": "worker-e173",
+              "action": "clear_cache",
+              "expectedVersion": 3,
+              "idempotencyKey": "incident-e173",
+              "expiresAt": 1796504668179,
+              "status": "approval_required"
+            }
+          }
+        ],
+        "planning": {
+          "model": "relayops-qwen4b-instruct-v1",
+          "output": {
+            "action": "clear_cache"
+          },
+          "usage": {
+            "inputTokens": 242,
+            "inputTokenDetails": {
+              "noCacheTokens": 177,
+              "cacheReadTokens": 65
+            },
+            "outputTokens": 7,
+            "outputTokenDetails": {
+              "textTokens": 7,
+              "reasoningTokens": 0
+            },
+            "totalTokens": 249,
+            "raw": {
+              "prompt_tokens": 242,
+              "completion_tokens": 7,
+              "total_tokens": 249,
+              "prompt_tokens_details": {
+                "cached_tokens": 65
+              }
+            }
+          },
+          "finishReason": "stop",
+          "latencyMs": 782.707333,
+          "text": "{\"action\":\"clear_cache\"}"
+        },
+        "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+        "proposal": {
+          "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+          "service": "worker-e173",
+          "action": "clear_cache",
+          "expectedVersion": 3,
+          "idempotencyKey": "incident-e173",
+          "expiresAt": 1796504668179,
+          "status": "approval_required"
+        }
+      },
+      "stderr": "(node:61678) Warning: AI SDK Warning System: To turn off warning logging, set the AI_SDK_LOG_WARNINGS global to false.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:61678) Warning: AI SDK Warning (local.chat / relayops-qwen4b-instruct-v1): The feature \"responseFormat\" is not supported. JSON response format schema is only supported with structuredOutputs\n"
+    },
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 169.83429100000012,
+      "result": {
+        "incidentId": "incident-e173",
+        "service": "worker-e173",
+        "status": "completed",
+        "reason": "verified_and_recorded",
+        "elapsedMs": 50.976709,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-e173"
+            },
+            "result": {
+              "incidentId": "incident-e173",
+              "found": true,
+              "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+              "service": "worker-e173",
+              "action": "clear_cache",
+              "expectedVersion": 3,
+              "idempotencyKey": "incident-e173",
+              "expiresAt": 1796504668179,
+              "status": "approved",
+              "effect": null,
+              "currentService": {
+                "service": "worker-e173",
+                "status": "cache_stale",
+                "version": 3,
+                "effects": 1,
+                "runbook": "The worker cache is stale. Propose clear_cache."
+              }
+            }
+          },
+          {
+            "tool": "execute_repair",
+            "input": {
+              "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d"
+            },
+            "result": {
+              "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+              "service": "worker-e173",
+              "action": "clear_cache",
+              "status": "healthy",
+              "version": 4,
+              "effects": 2,
+              "replayed": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-e173"
+            },
+            "result": {
+              "service": "worker-e173",
+              "status": "healthy",
+              "version": 4,
+              "effects": 2,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "remember_resolution",
+            "input": {
+              "service": "worker-e173",
+              "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d"
+            },
+            "result": {
+              "recorded": true,
+              "provenance": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+              "expiresAt": 1796590768346
+            }
+          }
+        ],
+        "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+        "effect": {
+          "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+          "service": "worker-e173",
+          "action": "clear_cache",
+          "status": "healthy",
+          "version": 4,
+          "effects": 2,
+          "replayed": false
+        },
+        "observedService": {
+          "service": "worker-e173",
+          "status": "healthy",
+          "version": 4,
+          "effects": 2,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        },
+        "memory": {
+          "recorded": true,
+          "provenance": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+          "expiresAt": 1796590768346
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-e173",
+    "status": "cache_stale",
+    "version": 3,
+    "effects": 1
+  },
+  "serviceAfter": {
+    "id": "worker-e173",
+    "status": "healthy",
+    "version": 4,
+    "effects": 2
+  },
+  "persistedMemories": [
+    {
+      "tenant": "alpha",
+      "service": "worker-e173",
+      "proposal": "9c094623-d4f0-48e6-9218-e2616f2c78e2",
+      "expires": 1796590767228
+    },
+    {
+      "tenant": "alpha",
+      "service": "worker-e173",
+      "proposal": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+      "expires": 1796590768346
+    }
+  ],
+  "persistedEffects": [
+    {
+      "proposal": "9c094623-d4f0-48e6-9218-e2616f2c78e2",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "9c094623-d4f0-48e6-9218-e2616f2c78e2",
+        "service": "worker-e173",
+        "action": "clear_cache",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    },
+    {
+      "proposal": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "0e4bed9e-0e74-4b53-ab47-771fc484716d",
+        "service": "worker-e173",
+        "action": "clear_cache",
+        "status": "healthy",
+        "version": 4,
+        "effects": 2,
+        "replayed": false
+      }
+    }
+  ]
+}

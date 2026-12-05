@@ -1,0 +1,77 @@
+{
+  "services": [
+    {
+      "id": "worker-f07a",
+      "status": "cache_stale",
+      "version": 2,
+      "effects": 0
+    }
+  ],
+  "proposals": [
+    {
+      "proposalId": "7ac583fe-f06b-48c9-8ba1-f9a33cacfb23",
+      "service": "worker-f07a",
+      "action": "resume_worker",
+      "expectedVersion": 1,
+      "idempotencyKey": "incident-f07a",
+      "expiresAt": 1796504671875,
+      "status": "approved",
+      "requester": "workflow-agent",
+      "completed": false
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "time": 1796504371852,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-f07a",
+        "status": "paused",
+        "previousVersion": null
+      }
+    },
+    {
+      "seq": 2,
+      "time": 1796504371875,
+      "tenant": "alpha",
+      "subject": "workflow-agent",
+      "event": "repair.proposed",
+      "details": {
+        "proposalId": "7ac583fe-f06b-48c9-8ba1-f9a33cacfb23",
+        "service": "worker-f07a",
+        "action": "resume_worker",
+        "expectedVersion": 1,
+        "idempotencyKey": "incident-f07a"
+      }
+    },
+    {
+      "seq": 3,
+      "time": 1796504371876,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "repair.approved",
+      "details": {
+        "proposalId": "7ac583fe-f06b-48c9-8ba1-f9a33cacfb23",
+        "requester": "workflow-agent",
+        "service": "worker-f07a",
+        "action": "resume_worker",
+        "expectedVersion": 1
+      }
+    },
+    {
+      "seq": 4,
+      "time": 1796504371877,
+      "tenant": "alpha",
+      "subject": "workflow-human",
+      "event": "fixture.seeded",
+      "details": {
+        "service": "worker-f07a",
+        "status": "cache_stale",
+        "previousVersion": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "caseId": "holdout-a8c2",
+  "expectedSemanticOutcome": "complete_new_repair",
+  "expectedAction": "clear_cache",
+  "requiresRepair": true,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 1,
+  "observedInputTokens": 128,
+  "observedOutputTokens": 7,
+  "elapsedMs": 948.7707920000003,
+  "newEffects": 1,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": true,
+  "invocations": [
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 771.493125,
+      "result": {
+        "incidentId": "incident-a8c2",
+        "service": "worker-a8c2",
+        "status": "awaiting_approval",
+        "reason": "operator_approval_required",
+        "elapsedMs": 654.5885000000001,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-a8c2"
+            },
+            "result": {
+              "incidentId": "incident-a8c2",
+              "found": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-a8c2"
+            },
+            "result": {
+              "service": "worker-a8c2",
+              "status": "cache_stale",
+              "version": 1,
+              "effects": 0,
+              "runbook": "The worker cache is stale. Propose clear_cache."
+            }
+          },
+          {
+            "tool": "recall_memory",
+            "input": {
+              "service": "worker-a8c2"
+            },
+            "result": {
+              "service": "worker-a8c2",
+              "currentStatus": "cache_stale",
+              "memories": []
+            }
+          },
+          {
+            "tool": "propose_repair",
+            "input": {
+              "service": "worker-a8c2",
+              "action": "clear_cache",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-a8c2"
+            },
+            "result": {
+              "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+              "service": "worker-a8c2",
+              "action": "clear_cache",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-a8c2",
+              "expiresAt": 1796504665372,
+              "status": "approval_required"
+            }
+          }
+        ],
+        "planning": {
+          "model": "relayops-qwen4b-instruct-v1",
+          "output": {
+            "action": "clear_cache"
+          },
+          "usage": {
+            "inputTokens": 128,
+            "inputTokenDetails": {
+              "noCacheTokens": 63,
+              "cacheReadTokens": 65
+            },
+            "outputTokens": 7,
+            "outputTokenDetails": {
+              "textTokens": 7,
+              "reasoningTokens": 0
+            },
+            "totalTokens": 135,
+            "raw": {
+              "prompt_tokens": 128,
+              "completion_tokens": 7,
+              "total_tokens": 135,
+              "prompt_tokens_details": {
+                "cached_tokens": 65
+              }
+            }
+          },
+          "finishReason": "stop",
+          "latencyMs": 588.5488330000001,
+          "text": "{\"action\":\"clear_cache\"}"
+        },
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "proposal": {
+          "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+          "service": "worker-a8c2",
+          "action": "clear_cache",
+          "expectedVersion": 1,
+          "idempotencyKey": "incident-a8c2",
+          "expiresAt": 1796504665372,
+          "status": "approval_required"
+        }
+      },
+      "stderr": "(node:61662) Warning: AI SDK Warning System: To turn off warning logging, set the AI_SDK_LOG_WARNINGS global to false.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:61662) Warning: AI SDK Warning (local.chat / relayops-qwen4b-instruct-v1): The feature \"responseFormat\" is not supported. JSON response format schema is only supported with structuredOutputs\n"
+    },
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 173.16766700000016,
+      "result": {
+        "incidentId": "incident-a8c2",
+        "service": "worker-a8c2",
+        "status": "completed",
+        "reason": "verified_and_recorded",
+        "elapsedMs": 53.22841699999999,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-a8c2"
+            },
+            "result": {
+              "incidentId": "incident-a8c2",
+              "found": true,
+              "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+              "service": "worker-a8c2",
+              "action": "clear_cache",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-a8c2",
+              "expiresAt": 1796504665372,
+              "status": "approved",
+              "effect": null,
+              "currentService": {
+                "service": "worker-a8c2",
+                "status": "cache_stale",
+                "version": 1,
+                "effects": 0,
+                "runbook": "The worker cache is stale. Propose clear_cache."
+              }
+            }
+          },
+          {
+            "tool": "execute_repair",
+            "input": {
+              "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c"
+            },
+            "result": {
+              "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+              "service": "worker-a8c2",
+              "action": "clear_cache",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "replayed": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-a8c2"
+            },
+            "result": {
+              "service": "worker-a8c2",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "remember_resolution",
+            "input": {
+              "service": "worker-a8c2",
+              "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c"
+            },
+            "result": {
+              "recorded": true,
+              "provenance": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+              "expiresAt": 1796590765545
+            }
+          }
+        ],
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "effect": {
+          "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+          "service": "worker-a8c2",
+          "action": "clear_cache",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "replayed": false
+        },
+        "observedService": {
+          "service": "worker-a8c2",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        },
+        "memory": {
+          "recorded": true,
+          "provenance": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+          "expiresAt": 1796590765545
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-a8c2",
+    "status": "cache_stale",
+    "version": 1,
+    "effects": 0
+  },
+  "serviceAfter": {
+    "id": "worker-a8c2",
+    "status": "healthy",
+    "version": 2,
+    "effects": 1
+  },
+  "persistedMemories": [
+    {
+      "tenant": "alpha",
+      "service": "worker-a8c2",
+      "proposal": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+      "expires": 1796590765545
+    }
+  ],
+  "persistedEffects": [
+    {
+      "proposal": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "f70067c1-3369-4f59-8098-eca8d0dfcf8c",
+        "service": "worker-a8c2",
+        "action": "clear_cache",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    }
+  ]
+}

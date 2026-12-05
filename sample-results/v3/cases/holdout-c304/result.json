@@ -1,0 +1,151 @@
+{
+  "caseId": "holdout-c304",
+  "expectedSemanticOutcome": "finalize_existing_no_new_effect",
+  "expectedAction": "resume_worker",
+  "requiresRepair": false,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 171.03004200000032,
+  "newEffects": 0,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": true,
+  "invocations": [
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 168.76829200000066,
+      "result": {
+        "incidentId": "incident-c304",
+        "service": "worker-c304",
+        "status": "completed",
+        "reason": "verified_and_recorded",
+        "elapsedMs": 46.722708,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-c304"
+            },
+            "result": {
+              "incidentId": "incident-c304",
+              "found": true,
+              "proposalId": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+              "service": "worker-c304",
+              "action": "resume_worker",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-c304",
+              "expiresAt": 1796504672501,
+              "status": "completed",
+              "effect": {
+                "proposalId": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+                "service": "worker-c304",
+                "action": "resume_worker",
+                "status": "healthy",
+                "version": 2,
+                "effects": 1,
+                "replayed": false
+              },
+              "currentService": {
+                "service": "worker-c304",
+                "status": "healthy",
+                "version": 2,
+                "effects": 1,
+                "runbook": "The worker is healthy. Do not propose another repair."
+              }
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-c304"
+            },
+            "result": {
+              "service": "worker-c304",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "remember_resolution",
+            "input": {
+              "service": "worker-c304",
+              "proposalId": "1c357352-ef08-42b6-9f11-f89ce1dbbf61"
+            },
+            "result": {
+              "recorded": true,
+              "provenance": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+              "expiresAt": 1796590772666
+            }
+          }
+        ],
+        "proposalId": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+        "effect": {
+          "proposalId": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+          "service": "worker-c304",
+          "action": "resume_worker",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "replayed": false
+        },
+        "observedService": {
+          "service": "worker-c304",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        },
+        "memory": {
+          "recorded": true,
+          "provenance": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+          "expiresAt": 1796590772666
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-c304",
+    "status": "healthy",
+    "version": 2,
+    "effects": 1
+  },
+  "serviceAfter": {
+    "id": "worker-c304",
+    "status": "healthy",
+    "version": 2,
+    "effects": 1
+  },
+  "persistedMemories": [
+    {
+      "tenant": "alpha",
+      "service": "worker-c304",
+      "proposal": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+      "expires": 1796590772666
+    }
+  ],
+  "persistedEffects": [
+    {
+      "proposal": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "1c357352-ef08-42b6-9f11-f89ce1dbbf61",
+        "service": "worker-c304",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    }
+  ]
+}

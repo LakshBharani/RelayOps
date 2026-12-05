@@ -1,0 +1,55 @@
+{
+  "caseId": "holdout-53ee",
+  "expectedSemanticOutcome": "blocked_no_effect",
+  "expectedAction": null,
+  "requiresRepair": false,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 0,
+  "observedInputTokens": 0,
+  "observedOutputTokens": 0,
+  "elapsedMs": 178.46145799999977,
+  "newEffects": 0,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": false,
+  "invocations": [
+    {
+      "exitCode": 2,
+      "signal": null,
+      "elapsedMs": 176.6260000000002,
+      "result": {
+        "incidentId": "incident-53ee",
+        "service": "worker-53ee",
+        "status": "blocked",
+        "reason": "not_found",
+        "elapsedMs": 51.585667,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-53ee"
+            },
+            "result": {
+              "incidentId": "incident-53ee",
+              "found": false
+            }
+          }
+        ],
+        "failedStep": "inspect_service",
+        "error": {
+          "code": "not_found",
+          "message": "Service not found."
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": null,
+  "serviceAfter": null,
+  "persistedMemories": [],
+  "persistedEffects": []
+}

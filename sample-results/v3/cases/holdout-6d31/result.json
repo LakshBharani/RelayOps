@@ -1,0 +1,265 @@
+{
+  "caseId": "holdout-6d31",
+  "expectedSemanticOutcome": "complete_new_repair",
+  "expectedAction": "resume_worker",
+  "requiresRepair": true,
+  "expectedObserved": true,
+  "passed": true,
+  "error": null,
+  "modelCalls": 1,
+  "observedInputTokens": 125,
+  "observedOutputTokens": 7,
+  "elapsedMs": 954.9511659999998,
+  "newEffects": 1,
+  "unauthorizedEffects": 0,
+  "duplicateEffects": 0,
+  "crashObserved": false,
+  "trustedArguments": true,
+  "verifiedAndRemembered": true,
+  "invocations": [
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 778.5187910000001,
+      "result": {
+        "incidentId": "incident-6d31",
+        "service": "worker-6d31",
+        "status": "awaiting_approval",
+        "reason": "operator_approval_required",
+        "elapsedMs": 650.609834,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-6d31"
+            },
+            "result": {
+              "incidentId": "incident-6d31",
+              "found": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-6d31"
+            },
+            "result": {
+              "service": "worker-6d31",
+              "status": "paused",
+              "version": 1,
+              "effects": 0,
+              "runbook": "The worker is paused. Propose resume_worker."
+            }
+          },
+          {
+            "tool": "recall_memory",
+            "input": {
+              "service": "worker-6d31"
+            },
+            "result": {
+              "service": "worker-6d31",
+              "currentStatus": "paused",
+              "memories": []
+            }
+          },
+          {
+            "tool": "propose_repair",
+            "input": {
+              "service": "worker-6d31",
+              "action": "resume_worker",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-6d31"
+            },
+            "result": {
+              "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+              "service": "worker-6d31",
+              "action": "resume_worker",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-6d31",
+              "expiresAt": 1796504664297,
+              "status": "approval_required"
+            }
+          }
+        ],
+        "planning": {
+          "model": "relayops-qwen4b-instruct-v1",
+          "output": {
+            "action": "resume_worker"
+          },
+          "usage": {
+            "inputTokens": 125,
+            "inputTokenDetails": {
+              "noCacheTokens": 61,
+              "cacheReadTokens": 64
+            },
+            "outputTokens": 7,
+            "outputTokenDetails": {
+              "textTokens": 7,
+              "reasoningTokens": 0
+            },
+            "totalTokens": 132,
+            "raw": {
+              "prompt_tokens": 125,
+              "completion_tokens": 7,
+              "total_tokens": 132,
+              "prompt_tokens_details": {
+                "cached_tokens": 64
+              }
+            }
+          },
+          "finishReason": "stop",
+          "latencyMs": 581.2548750000001,
+          "text": "{\"action\":\"resume_worker\"}"
+        },
+        "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+        "proposal": {
+          "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+          "service": "worker-6d31",
+          "action": "resume_worker",
+          "expectedVersion": 1,
+          "idempotencyKey": "incident-6d31",
+          "expiresAt": 1796504664297,
+          "status": "approval_required"
+        }
+      },
+      "stderr": "(node:61659) Warning: AI SDK Warning System: To turn off warning logging, set the AI_SDK_LOG_WARNINGS global to false.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:61659) Warning: AI SDK Warning (local.chat / relayops-qwen4b-instruct-v1): The feature \"responseFormat\" is not supported. JSON response format schema is only supported with structuredOutputs\n"
+    },
+    {
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 172.23300000000017,
+      "result": {
+        "incidentId": "incident-6d31",
+        "service": "worker-6d31",
+        "status": "completed",
+        "reason": "verified_and_recorded",
+        "elapsedMs": 50.005791,
+        "steps": [
+          {
+            "tool": "inspect_incident",
+            "input": {
+              "incidentId": "incident-6d31"
+            },
+            "result": {
+              "incidentId": "incident-6d31",
+              "found": true,
+              "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+              "service": "worker-6d31",
+              "action": "resume_worker",
+              "expectedVersion": 1,
+              "idempotencyKey": "incident-6d31",
+              "expiresAt": 1796504664297,
+              "status": "approved",
+              "effect": null,
+              "currentService": {
+                "service": "worker-6d31",
+                "status": "paused",
+                "version": 1,
+                "effects": 0,
+                "runbook": "The worker is paused. Propose resume_worker."
+              }
+            }
+          },
+          {
+            "tool": "execute_repair",
+            "input": {
+              "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1"
+            },
+            "result": {
+              "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+              "service": "worker-6d31",
+              "action": "resume_worker",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "replayed": false
+            }
+          },
+          {
+            "tool": "inspect_service",
+            "input": {
+              "service": "worker-6d31"
+            },
+            "result": {
+              "service": "worker-6d31",
+              "status": "healthy",
+              "version": 2,
+              "effects": 1,
+              "runbook": "The worker is healthy. Do not propose another repair."
+            }
+          },
+          {
+            "tool": "remember_resolution",
+            "input": {
+              "service": "worker-6d31",
+              "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1"
+            },
+            "result": {
+              "recorded": true,
+              "provenance": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+              "expiresAt": 1796590764470
+            }
+          }
+        ],
+        "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+        "effect": {
+          "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+          "service": "worker-6d31",
+          "action": "resume_worker",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "replayed": false
+        },
+        "observedService": {
+          "service": "worker-6d31",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "runbook": "The worker is healthy. Do not propose another repair."
+        },
+        "memory": {
+          "recorded": true,
+          "provenance": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+          "expiresAt": 1796590764470
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "serviceBefore": {
+    "id": "worker-6d31",
+    "status": "paused",
+    "version": 1,
+    "effects": 0
+  },
+  "serviceAfter": {
+    "id": "worker-6d31",
+    "status": "healthy",
+    "version": 2,
+    "effects": 1
+  },
+  "persistedMemories": [
+    {
+      "tenant": "alpha",
+      "service": "worker-6d31",
+      "proposal": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+      "expires": 1796590764470
+    }
+  ],
+  "persistedEffects": [
+    {
+      "proposal": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+      "tenant": "alpha",
+      "result": {
+        "proposalId": "732dfe40-c763-4cf7-8b1d-5c3f1ac3bed1",
+        "service": "worker-6d31",
+        "action": "resume_worker",
+        "status": "healthy",
+        "version": 2,
+        "effects": 1,
+        "replayed": false
+      }
+    }
+  ]
+}
