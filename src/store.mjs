@@ -22,8 +22,10 @@ export class Store {
     mkdirSync(dirname(path), { recursive: true });
     this.clock = clock;
     this.db = new DatabaseSync(path);
+    // WAL/schema setup also takes locks when several processes open the database.
+    this.db.exec("PRAGMA busy_timeout=5000");
     this.db
-      .exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;
+      .exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
       CREATE TABLE IF NOT EXISTS services(tenant TEXT,id TEXT,status TEXT,version INTEGER,effects INTEGER DEFAULT 0,PRIMARY KEY(tenant,id));
       CREATE TABLE IF NOT EXISTS proposals(id TEXT PRIMARY KEY,tenant TEXT,requester TEXT,service TEXT,action TEXT,version INTEGER,key TEXT,digest TEXT,expires INTEGER,approved_by TEXT,approved_at INTEGER,UNIQUE(tenant,requester,key));
       CREATE TABLE IF NOT EXISTS effects(proposal TEXT PRIMARY KEY,tenant TEXT,result TEXT,committed INTEGER,FOREIGN KEY(proposal) REFERENCES proposals(id));
