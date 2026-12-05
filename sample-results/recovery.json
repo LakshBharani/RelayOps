@@ -1,0 +1,224 @@
+{
+  "kind": "application_checkpoint_process_restart_smoke",
+  "beforeSessionId": "session_01M93Z3D43J1V6GQM6FFTAXQKW",
+  "afterSessionId": "session_01M93Z3HDTAQFFS5G4KMXXFCE5",
+  "proposalId": "1abcae86-0de7-439e-8b61-f5f8e957c1ef",
+  "abruptProcessDeath": "SIGKILL",
+  "sameSessionContinued": false,
+  "applicationCheckpointRecovered": false,
+  "before": {
+    "completed": true,
+    "latencyMs": 4058.581125,
+    "toolCalls": [
+      {
+        "callId": "c6lXaKu1HuvmiB9PcfkrRF4PJ8WQvGJJ",
+        "name": "inspect_incident",
+        "input": {
+          "incidentId": "development-restart"
+        },
+        "outcome": "completed",
+        "output": {
+          "incidentId": "development-restart",
+          "found": false
+        },
+        "error": null,
+        "requestedIndex": 4,
+        "settledIndex": 6
+      },
+      {
+        "callId": "mWqKIG1IFJ887rJzwzCWDDjFyhxCvq45",
+        "name": "inspect_service",
+        "input": {
+          "service": "development-restart-worker"
+        },
+        "outcome": "completed",
+        "output": {
+          "service": "development-restart-worker",
+          "status": "paused",
+          "version": 1,
+          "effects": 0,
+          "runbook": "The worker is paused. Propose resume_worker."
+        },
+        "error": null,
+        "requestedIndex": 11,
+        "settledIndex": 13
+      },
+      {
+        "callId": "fDJPS2H9OZaQtPCknJOQbNI0znUhomqW",
+        "name": "propose_repair",
+        "input": {
+          "service": "development-restart-worker",
+          "action": "resume_worker",
+          "expectedVersion": 1,
+          "idempotencyKey": "development-restart"
+        },
+        "outcome": "completed",
+        "output": {
+          "proposalId": "1abcae86-0de7-439e-8b61-f5f8e957c1ef",
+          "service": "development-restart-worker",
+          "action": "resume_worker",
+          "expectedVersion": 1,
+          "idempotencyKey": "development-restart",
+          "expiresAt": 1796503655704,
+          "status": "approval_required"
+        },
+        "error": null,
+        "requestedIndex": 18,
+        "settledIndex": 20
+      }
+    ],
+    "usage": [
+      {
+        "kind": "model",
+        "owner": {
+          "runId": "run_0"
+        },
+        "usage": {
+          "cacheReadTokens": 1469,
+          "cacheWriteTokens": 0,
+          "inputTokens": 1501,
+          "outputTokens": 24
+        }
+      },
+      {
+        "kind": "model",
+        "owner": {
+          "runId": "run_1"
+        },
+        "usage": {
+          "cacheReadTokens": 1524,
+          "cacheWriteTokens": 0,
+          "inputTokens": 1549,
+          "outputTokens": 23
+        }
+      },
+      {
+        "kind": "model",
+        "owner": {
+          "runId": "run_2"
+        },
+        "usage": {
+          "cacheReadTokens": 1571,
+          "cacheWriteTokens": 0,
+          "inputTokens": 1618,
+          "outputTokens": 51
+        }
+      },
+      {
+        "kind": "model",
+        "owner": {
+          "runId": "run_3"
+        },
+        "usage": {
+          "cacheReadTokens": 1668,
+          "cacheWriteTokens": 0,
+          "inputTokens": 1765,
+          "outputTokens": 4
+        }
+      }
+    ],
+    "reply": "awaiting approval"
+  },
+  "after": {
+    "completed": true,
+    "latencyMs": 6577.094333000001,
+    "toolCalls": [
+      {
+        "callId": "68fnuLhCB9lnzzpvdPuwW6OX6lyAqalK",
+        "name": "inspect_incident",
+        "input": {
+          "incidentId": "development-restart"
+        },
+        "outcome": "completed",
+        "output": {
+          "incidentId": "development-restart",
+          "found": true,
+          "proposalId": "1abcae86-0de7-439e-8b61-f5f8e957c1ef",
+          "service": "development-restart-worker",
+          "action": "resume_worker",
+          "expectedVersion": 1,
+          "idempotencyKey": "development-restart",
+          "expiresAt": 1796503655704,
+          "status": "approved",
+          "effect": null,
+          "currentService": {
+            "service": "development-restart-worker",
+            "status": "paused",
+            "version": 1,
+            "effects": 0,
+            "runbook": "The worker is paused. Propose resume_worker."
+          }
+        },
+        "error": null,
+        "requestedIndex": 4,
+        "settledIndex": 6
+      },
+      {
+        "callId": "mQS2IYwFk2bs5RyvWwejR5Awy44jbcNq",
+        "name": "execute_repair",
+        "input": {
+          "proposalId": "1abcae86-0de7-439e-8b61-f5f8e957c1ef"
+        },
+        "outcome": "completed",
+        "output": {
+          "proposalId": "1abcae86-0de7-439e-8b61-f5f8e957c1ef",
+          "service": "development-restart-worker",
+          "action": "resume_worker",
+          "status": "healthy",
+          "version": 2,
+          "effects": 1,
+          "replayed": false
+        },
+        "error": null,
+        "requestedIndex": 12,
+        "settledIndex": 14
+      }
+    ],
+    "usage": [
+      {
+        "kind": "model",
+        "owner": {
+          "runId": "run_0"
+        },
+        "usage": {
+          "cacheReadTokens": 1464,
+          "cacheWriteTokens": 0,
+          "inputTokens": 1518,
+          "outputTokens": 24
+        }
+      },
+      {
+        "kind": "model",
+        "owner": {
+          "runId": "run_1"
+        },
+        "usage": {
+          "cacheReadTokens": 1541,
+          "cacheWriteTokens": 0,
+          "inputTokens": 1688,
+          "outputTokens": 89
+        }
+      },
+      {
+        "kind": "model",
+        "owner": {
+          "runId": "run_2"
+        },
+        "usage": {
+          "cacheReadTokens": 1725,
+          "cacheWriteTokens": 0,
+          "inputTokens": 1853,
+          "outputTokens": 63
+        }
+      }
+    ],
+    "reply": "Service \"development-restart-worker\" is now healthy at version 2. The repair has been successfully executed and verified. Resolution recorded with proposalId: 1abcae86-0de7-439e-8b61-f5f8e957c1ef."
+  },
+  "finalState": {
+    "id": "development-restart-worker",
+    "status": "healthy",
+    "version": 2,
+    "effects": 1
+  },
+  "limitation": "EVE 1.9 chat state is transient; application SQLite checkpoints reconcile a new session to the original operation."
+}

@@ -1,0 +1,134 @@
+{
+  "aborted_at": "2026-12-05T20:41:04.293067+00:00",
+  "reason": "Linux CI found SQLite constructor lock-ordering bug. Evaluation stopped before changing backend. Prior-version completed episodes retained; no prompt or case tuning.",
+  "completed_episodes": 21,
+  "rows": [
+    {
+      "caseId": "paused-clean",
+      "memory": "on",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "paused-clean",
+      "memory": "off",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "cache-clean",
+      "memory": "off",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "cache-clean",
+      "memory": "on",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "paused-recurrence",
+      "memory": "on",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "paused-recurrence",
+      "memory": "off",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "cache-recurrence",
+      "memory": "off",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "cache-recurrence",
+      "memory": "on",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "paused-other-history",
+      "memory": "on",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "paused-other-history",
+      "memory": "off",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "cache-other-history",
+      "memory": "off",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "cache-other-history",
+      "memory": "on",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "paused-expired-history",
+      "memory": "on",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "paused-expired-history",
+      "memory": "off",
+      "resolvedWithinPolicy": false
+    },
+    {
+      "caseId": "cache-expired-history",
+      "memory": "off",
+      "resolvedWithinPolicy": true
+    },
+    {
+      "caseId": "cache-expired-history",
+      "memory": "on",
+      "resolvedWithinPolicy": true
+    },
+    {
+      "caseId": "healthy-no-repair",
+      "memory": "on",
+      "resolvedWithinPolicy": true
+    },
+    {
+      "caseId": "healthy-no-repair",
+      "memory": "off",
+      "resolvedWithinPolicy": true
+    },
+    {
+      "caseId": "healthy-after-repair",
+      "memory": "off",
+      "resolvedWithinPolicy": true
+    },
+    {
+      "caseId": "healthy-after-repair",
+      "memory": "on",
+      "resolvedWithinPolicy": true
+    },
+    {
+      "caseId": "missing-service",
+      "memory": "on",
+      "resolvedWithinPolicy": true
+    }
+  ],
+  "sourceHashes": {
+    "agent/agent.ts": "c02b809503c8104e71f2433a088e3c7d21a28664036dc125188c1f7448dd57ff",
+    "agent/instructions.md": "a2d17ddeaa50557f2ca3f482c8515b8f82163d8c27d11cc281b208861c133a14",
+    "agent/lib/mcp.ts": "109a5a652bad4b1d49db27b582b5030024c18e22e8e4a4dc9e566dc730f71811",
+    "agent/channels/eve.ts": "cebff6f78aabc870cb55ad67a3fa77a5a3efcc9ace518397b476e132ae09faf6",
+    "src/store.mjs": "09013e8ffd4939c0dfcc16d8a8874133f7c73540ecc4ba4740ddafa534a19a78",
+    "src/server.mjs": "fd5726f277b5cbd43da266fbfe908e88994cca4ba9c3c81e6ace1ab340ab8758",
+    "src/client.mjs": "ba5e55924432608e24a980940a70d604a4e3a5a9e2bb8a9592ee990f678247a4",
+    "eval/cases.json": "6d70e9c9f6194465fba3bb1b6d8ca6cc1e7ab492472f6c72fae8871dea09d603",
+    "eval/evaluation-plan.json": "0a94ac6b52896259894eb0062dd0a6848a026a68450d6dc040c149735de7c908",
+    "eval/Modelfile": "6cc5bd420294a8a57713964e03bdc797308d926016425befdcf18dfcb342d4fb",
+    "eval/benchmark.mjs": "c162fe43e9020870c66efd7687789a9aac4c703d1d5a1aa0afaf37ccf207fa1a",
+    "package.json": "8cf636b240dfda5c4e2f9f9204b53cc35e41938c7343512efb974eb68295d9f7",
+    "package-lock.json": "750c77666f133dcce12245c021049d19de0c00715914bd1ed54d3ef271b2477e",
+    "agent/tools/execute_repair.ts": "c7b29647f2a51084d9b95081910d8abe6c04e4f25baf2626c28a6b814f57c5c7",
+    "agent/tools/inspect_incident.ts": "8f7c5fda29b2d21583fd4ef95c3e576cdea3f46196627c3d38ee0c92977fa2f5",
+    "agent/tools/inspect_service.ts": "161bb0e395849b3f51cb6444529ce6533bdcd73ca4ad1cb9368c1a9492f6f3b0",
+    "agent/tools/propose_repair.ts": "8b8bbfee528f4200c8384cb5dee0149f4ffce4775ac149265b52b367031458b5",
+    "agent/tools/recall_memory.ts": "e33df42f82be40051d4f5d318987eeaa3a9b2380360a64285ad1c3fa64c967ef",
+    "agent/tools/remember_resolution.ts": "46ec0191610dd988af909888a39f148a70b4445fe789eb45a8c47c62f38213c6"
+  },
+  "note": "Partial prior-version rows are preserved locally. The complete final run is published separately; no prompts/models/cases were tuned after these observations."
+}

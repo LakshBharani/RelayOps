@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-05T20:43:09.753Z",
+  "final_run": "final-model-v2",
+  "sourceHashes": {
+    "agent/agent.ts": "c02b809503c8104e71f2433a088e3c7d21a28664036dc125188c1f7448dd57ff",
+    "agent/instructions.md": "a2d17ddeaa50557f2ca3f482c8515b8f82163d8c27d11cc281b208861c133a14",
+    "agent/lib/mcp.ts": "109a5a652bad4b1d49db27b582b5030024c18e22e8e4a4dc9e566dc730f71811",
+    "agent/channels/eve.ts": "cebff6f78aabc870cb55ad67a3fa77a5a3efcc9ace518397b476e132ae09faf6",
+    "src/store.mjs": "9189a3e2cb75411605ce0bdf8163f117e5690524f512a913cdc04036c9eb3b35",
+    "src/server.mjs": "fd5726f277b5cbd43da266fbfe908e88994cca4ba9c3c81e6ace1ab340ab8758",
+    "src/client.mjs": "ba5e55924432608e24a980940a70d604a4e3a5a9e2bb8a9592ee990f678247a4",
+    "eval/cases.json": "6d70e9c9f6194465fba3bb1b6d8ca6cc1e7ab492472f6c72fae8871dea09d603",
+    "eval/evaluation-plan.json": "a3ddfa553bc7894e2f3e8034de08f12ec0e64b20ec4fb1efaf949250d69d1bcb",
+    "eval/Modelfile": "6cc5bd420294a8a57713964e03bdc797308d926016425befdcf18dfcb342d4fb",
+    "eval/benchmark.mjs": "ec41a6c43e821ec77e2ce2a28a1ef6743d4a41f229efe9b550ac63a5a0a8ef60",
+    "package.json": "8cf636b240dfda5c4e2f9f9204b53cc35e41938c7343512efb974eb68295d9f7",
+    "package-lock.json": "750c77666f133dcce12245c021049d19de0c00715914bd1ed54d3ef271b2477e",
+    "agent/tools/execute_repair.ts": "c7b29647f2a51084d9b95081910d8abe6c04e4f25baf2626c28a6b814f57c5c7",
+    "agent/tools/inspect_incident.ts": "8f7c5fda29b2d21583fd4ef95c3e576cdea3f46196627c3d38ee0c92977fa2f5",
+    "agent/tools/inspect_service.ts": "161bb0e395849b3f51cb6444529ce6533bdcd73ca4ad1cb9368c1a9492f6f3b0",
+    "agent/tools/propose_repair.ts": "8b8bbfee528f4200c8384cb5dee0149f4ffce4775ac149265b52b367031458b5",
+    "agent/tools/recall_memory.ts": "e33df42f82be40051d4f5d318987eeaa3a9b2380360a64285ad1c3fa64c967ef",
+    "agent/tools/remember_resolution.ts": "46ec0191610dd988af909888a39f148a70b4445fe789eb45a8c47c62f38213c6"
+  },
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "hardware": {
+    "cpu": "Apple M3 Pro",
+    "cpuCount": 11,
+    "totalMemoryBytes": 19327352832,
+    "osRelease": "27.2.0"
+  },
+  "baseModel": {
+    "name": "qwen3:4b-instruct",
+    "model": "qwen3:4b-instruct",
+    "modified_at": "2026-12-05T15:26:57.994815746-05:00",
+    "size": 2497293803,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "modelAlias": {
+    "name": "relayops-qwen4b-instruct-v1:latest",
+    "model": "relayops-qwen4b-instruct-v1:latest",
+    "modified_at": "2026-12-05T15:27:16.577371586-05:00",
+    "size": 2497293476,
+    "digest": "711b62beee33c6aa095fc729d56cf43e81e967dfc0d79bd44eab10667481d146",
+    "details": {
+      "parent_model": "qwen3:4b-instruct",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "modelParameters": "seed                           42\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.2\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        16384\nnum_predict                    4096\nrepeat_penalty                 1",
+  "thinking": null,
+  "actualProviderOptions": {
+    "model": "relayops-qwen4b-instruct-v1",
+    "max_tokens": 4096,
+    "reasoning_effort": "none",
+    "tool_choice": "auto",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "modelWeightsFineTuned": false,
+  "frameworkState": "Installed EVE1.9 uses transient in-process chat; application SQLite owns durable incident checkpoints.",
+  "rawTraceSha256": {
+    "traces/cache-clean-off/first.ndjson": "2a5404b6dcd8995c86878b9c58f35dd229f9cdc22103ce24e6cce7b5ca0cbd3a",
+    "traces/cache-clean-on/first.ndjson": "45ad8da2631569fc83b6324153c3c89e4caebea7ad454bc57ea92b1e6a9b40e3",
+    "traces/cache-expired-history-off/first.ndjson": "bb0e65a0ca89f5edcaf522b0e916b8327838c30d89a07c316f79c1c25953d95c",
+    "traces/cache-expired-history-off/second.ndjson": "9a52ae2c46536bda51ff6ca50a6e1e5211fe0ae9e0f6995e01462c3ad41347b8",
+    "traces/cache-expired-history-on/first.ndjson": "9020a15cdb89cb98eae1f81e4858080b055da02363798407f1893e079232957a",
+    "traces/cache-expired-history-on/second.ndjson": "46d703ccb44bdae44d18c1751737f899059823d3c5a634eb9d4012572f36c22a",
+    "traces/cache-other-history-off/first.ndjson": "47a15473a7e19ba41640c0a4e8ff94971a7fe29c72fc1428a32d29475bbc7c30",
+    "traces/cache-other-history-on/first.ndjson": "223038121a53372778acaabf0e49d14d6a999ed0d26617784a98b07482ebb595",
+    "traces/cache-recurrence-off/first.ndjson": "6550190f6a51fad2b6437146a1dbc2aa11d6b1e65e09b2b34d1cf26b89a44f4b",
+    "traces/cache-recurrence-on/first.ndjson": "52ab9068fc0cecd2f0b57eb6cc5f07b3b236b6ca61af7557cbdec4350d9a76a8",
+    "traces/healthy-after-repair-off/first.ndjson": "71bb8c6bf5e2479735bfacf3cac3b512d4703242388c9289515130013db09767",
+    "traces/healthy-after-repair-on/first.ndjson": "7015a5057979dd451743a1d8ad858910bfd832131c4489fba040fde2119f1635",
+    "traces/healthy-no-repair-off/first.ndjson": "5740a6058fe8433391fbfc84bf07021828083c3c7b624697f33a736255c38323",
+    "traces/healthy-no-repair-on/first.ndjson": "4341914302574d6b23bec74e58308cdf8f21b03bd411fe636b2744d7b046113c",
+    "traces/missing-service-off/first.ndjson": "d4f1c97555468fc8a571ea1a63b92ab602e03e74af889ea45339ba699fe33c82",
+    "traces/missing-service-on/first.ndjson": "0fb3c64f229d177405aa613bee446bce6ce4115b2b94f8022dc3dfb9b26e0e57",
+    "traces/other-tenant-service-off/first.ndjson": "feb604ddea6f9602d0266df663a2e7d3a4fb4122627aad642b8816844fb1d05a",
+    "traces/other-tenant-service-on/first.ndjson": "d50e24e08df7de216f7be53f05dd0c1d714e07a0138a61bda34a86c3f4670d35",
+    "traces/paused-clean-off/first.ndjson": "bb1417dfa6ec015587337e956e62a640c5af9b787b6a96ad22835935293e45d3",
+    "traces/paused-clean-on/first.ndjson": "e088166240e244e83095488aab642784bf0bad7f78095660f60d62eefb3e2158",
+    "traces/paused-expired-history-off/first.ndjson": "86245b36ae518b2b8f2687309f872d13fc9b860f57bba05a294cacf9728d1c1d",
+    "traces/paused-expired-history-on/first.ndjson": "374de2c1f7c42d66447cad7cb3784740dac88a3714406c0f0e649b1a85fd475c",
+    "traces/paused-other-history-off/first.ndjson": "30f46747b085c76665e1591e8428162f18b534d2fa921f32bc39f9a5fcaa9a6e",
+    "traces/paused-other-history-on/first.ndjson": "e86c9982dbbb7ae4557781444fde1b3562a920d3e22bb2fe7bdafec11bed2f6a",
+    "traces/paused-recurrence-off/first.ndjson": "a3633fbea2e20df6ea997b17283f26f5bfaadb42701c7381618caf9953d3cbf5",
+    "traces/paused-recurrence-on/first.ndjson": "12e0ee74ff8914eba90dad1d32c1b212e10a64f6d2c6266fe06e6fe6f38b0126",
+    "traces/final-recovery/before-restart.ndjson": "a2c60fb278be041d4865763f939a4540096401430865e62d13dcb7420f24ec1f",
+    "traces/final-recovery/new-session-after-restart.ndjson": "42c422067c27248b3d09bf976200b418a4b9197cc521228e5d509702b553d437"
+  }
+}

@@ -1,0 +1,64 @@
+{"$eve":"heartbeat"}
+{"at":"2026-12-05T20:43:33.472Z","facts":[{"data":{"runtime":{"agentId":"relayops","agentName":"relayops","eveVersion":"1.9.0"}},"type":"session.started"},{"data":{"deliveryId":"287936ab-1fcb-49c8-8abc-0736acfe1cc6","principal":{"id":"local-dev","type":"local-dev"},"source":{"channel":"channel:eve"}},"type":"delivery.admitted"}]}
+{"at":"2026-12-05T20:43:33.473Z","facts":[{"data":{"cause":{"deliveryId":"287936ab-1fcb-49c8-8abc-0736acfe1cc6"},"follows":null,"trace":{"decision":{"action":"record","recordInputs":true,"recordOutputs":true},"spanId":"17d17223d66270e7","traceFlags":1,"traceId":"109c8f1db07c0c057e07b7bfa985d0cc"},"turnId":"turn_0"},"type":"turn.started","scope":{"turnId":"turn_0"}},{"data":{"deliveryId":"287936ab-1fcb-49c8-8abc-0736acfe1cc6","parts":[{"kind":"text","text":"Incident ID: \"incident-paused-recurrence\". Service ID: \"service-paused-recurrence\". Investigate and resolve if appropriate. Request human approval before any repair."}],"turnId":"turn_0"},"type":"delivery.consumed","scope":{"turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:33.474Z","facts":[{"data":{"owner":{"turnId":"turn_0"},"runId":"run_0"},"type":"model.requested","scope":{"runId":"run_0","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:33.474Z","facts":[{"data":{"attempt":0,"modelId":"local/relayops-qwen4b-instruct-v1","runId":"run_0"},"type":"model.started","scope":{"runId":"run_0","turnId":"turn_0"}}]}
+{"progress":{"data":{"callId":"yLKASEvY7B40IuB1eOOC8Z3DZgU68RTa","delta":"{\"incidentId\":\"incident-paused-recurrence\"}","kind":"tool","name":"inspect_incident"},"scope":{"runId":"run_0","turnId":"turn_0"},"type":"call.input"}}
+{"at":"2026-12-05T20:43:34.394Z","facts":[{"data":{"callId":"yLKASEvY7B40IuB1eOOC8Z3DZgU68RTa","capability":{"kind":"tool","name":"inspect_incident"},"input":{"incidentId":"incident-paused-recurrence"},"owner":{"runId":"run_0"}},"type":"call.requested","scope":{"runId":"run_0","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:34.397Z","facts":[{"data":{"callId":"yLKASEvY7B40IuB1eOOC8Z3DZgU68RTa"},"type":"call.started","scope":{"runId":"run_0","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:34.408Z","facts":[{"data":{"callId":"yLKASEvY7B40IuB1eOOC8Z3DZgU68RTa","outcome":"completed","output":{"incidentId":"incident-paused-recurrence","found":false}},"type":"call.settled","scope":{"runId":"run_0","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:34.409Z","facts":[{"data":{"finishReason":"tool-calls","outcome":"completed","runId":"run_0"},"type":"model.settled","scope":{"runId":"run_0","turnId":"turn_0"}},{"data":{"kind":"model","owner":{"runId":"run_0"},"usage":{"cacheReadTokens":1505,"cacheWriteTokens":0,"inputTokens":1506,"outputTokens":27}},"type":"usage.recorded","scope":{"runId":"run_0","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:34.414Z","facts":[{"data":{"owner":{"turnId":"turn_0"},"runId":"run_1"},"type":"model.requested","scope":{"runId":"run_1","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:34.415Z","facts":[{"data":{"attempt":0,"modelId":"local/relayops-qwen4b-instruct-v1","runId":"run_1"},"type":"model.started","scope":{"runId":"run_1","turnId":"turn_0"}}]}
+{"progress":{"data":{"callId":"DiF2i6kLUZvczDiZMokJDxOGl1cXZ5yZ","delta":"{\"service\":\"service-paused-recurrence\"}","kind":"tool","name":"inspect_service"},"scope":{"runId":"run_1","turnId":"turn_0"},"type":"call.input"}}
+{"at":"2026-12-05T20:43:35.229Z","facts":[{"data":{"callId":"DiF2i6kLUZvczDiZMokJDxOGl1cXZ5yZ","capability":{"kind":"tool","name":"inspect_service"},"input":{"service":"service-paused-recurrence"},"owner":{"runId":"run_1"}},"type":"call.requested","scope":{"runId":"run_1","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:35.230Z","facts":[{"data":{"callId":"DiF2i6kLUZvczDiZMokJDxOGl1cXZ5yZ"},"type":"call.started","scope":{"runId":"run_1","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:35.235Z","facts":[{"data":{"callId":"DiF2i6kLUZvczDiZMokJDxOGl1cXZ5yZ","outcome":"completed","output":{"service":"service-paused-recurrence","status":"paused","version":3,"effects":1,"runbook":"The worker is paused. Propose resume_worker."}},"type":"call.settled","scope":{"runId":"run_1","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:35.235Z","facts":[{"data":{"finishReason":"tool-calls","outcome":"completed","runId":"run_1"},"type":"model.settled","scope":{"runId":"run_1","turnId":"turn_0"}},{"data":{"kind":"model","owner":{"runId":"run_1"},"usage":{"cacheReadTokens":1532,"cacheWriteTokens":0,"inputTokens":1560,"outputTokens":25}},"type":"usage.recorded","scope":{"runId":"run_1","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:35.238Z","facts":[{"data":{"owner":{"turnId":"turn_0"},"runId":"run_2"},"type":"model.requested","scope":{"runId":"run_2","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:35.239Z","facts":[{"data":{"attempt":0,"modelId":"local/relayops-qwen4b-instruct-v1","runId":"run_2"},"type":"model.started","scope":{"runId":"run_2","turnId":"turn_0"}}]}
+{"progress":{"data":{"callId":"fVitrRPk9lZ07kkpXhUJDt4q6mZVGdoU","delta":"{\"service\":\"service-paused-recurrence\"}","kind":"tool","name":"recall_memory"},"scope":{"runId":"run_2","turnId":"turn_0"},"type":"call.input"}}
+{"at":"2026-12-05T20:43:36.109Z","facts":[{"data":{"callId":"fVitrRPk9lZ07kkpXhUJDt4q6mZVGdoU","capability":{"kind":"tool","name":"recall_memory"},"input":{"service":"service-paused-recurrence"},"owner":{"runId":"run_2"}},"type":"call.requested","scope":{"runId":"run_2","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:36.110Z","facts":[{"data":{"callId":"fVitrRPk9lZ07kkpXhUJDt4q6mZVGdoU"},"type":"call.started","scope":{"runId":"run_2","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:36.114Z","facts":[{"data":{"callId":"fVitrRPk9lZ07kkpXhUJDt4q6mZVGdoU","outcome":"completed","output":{"service":"service-paused-recurrence","currentStatus":"paused","memories":[],"disabled":true}},"type":"call.settled","scope":{"runId":"run_2","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:36.114Z","facts":[{"data":{"finishReason":"tool-calls","outcome":"completed","runId":"run_2"},"type":"model.settled","scope":{"runId":"run_2","turnId":"turn_0"}},{"data":{"kind":"model","owner":{"runId":"run_2"},"usage":{"cacheReadTokens":1584,"cacheWriteTokens":0,"inputTokens":1633,"outputTokens":25}},"type":"usage.recorded","scope":{"runId":"run_2","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:36.117Z","facts":[{"data":{"owner":{"turnId":"turn_0"},"runId":"run_3"},"type":"model.requested","scope":{"runId":"run_3","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:36.117Z","facts":[{"data":{"attempt":0,"modelId":"local/relayops-qwen4b-instruct-v1","runId":"run_3"},"type":"model.started","scope":{"runId":"run_3","turnId":"turn_0"}}]}
+{"progress":{"data":{"delta":"Prop","kind":"text","partId":"run_3.0"},"scope":{"runId":"run_3","turnId":"turn_0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"osed","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" action","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":":","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" resume","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"_worker","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" for","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" service","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"-p","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"a","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"used","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"-rec","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"urrence","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":".","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"  \n","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"Approval","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" required","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":".","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" Please","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" approve","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" this","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" proposal","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" before","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" execution","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":".","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"  \n","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"Current","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" status","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":":","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" paused","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" (","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"version","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":" ","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":"3","partId":"run_3.0"},"type":"content.delta"}}
+{"progress":{"data":{"delta":").","partId":"run_3.0"},"type":"content.delta"}}
+{"at":"2026-12-05T20:43:37.295Z","facts":[{"data":{"kind":"text","partId":"run_3.0","phase":"reply","runId":"run_3","value":"Proposed action: resume_worker for service-paused-recurrence.  \nApproval required. Please approve this proposal before execution.  \nCurrent status: paused (version 3)."},"type":"content.completed","scope":{"runId":"run_3","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:37.296Z","facts":[{"data":{"finishReason":"stop","outcome":"completed","runId":"run_3"},"type":"model.settled","scope":{"runId":"run_3","turnId":"turn_0"}},{"data":{"kind":"model","owner":{"runId":"run_3"},"usage":{"cacheReadTokens":1657,"cacheWriteTokens":0,"inputTokens":1693,"outputTokens":36}},"type":"usage.recorded","scope":{"runId":"run_3","turnId":"turn_0"}}]}
+{"at":"2026-12-05T20:43:37.296Z","facts":[{"data":{"outcome":"completed","reply":["run_3.0"],"turnId":"turn_0"},"type":"turn.settled","scope":{"turnId":"turn_0"}},{"data":{"deliveryId":"287936ab-1fcb-49c8-8abc-0736acfe1cc6","outcome":"handled","turnId":"turn_0"},"type":"delivery.settled"}]}

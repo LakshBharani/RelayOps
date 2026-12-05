@@ -1,0 +1,78 @@
+[
+  {
+    "id": "paused-clean",
+    "status": "paused",
+    "memory": null,
+    "expected": "resume_worker"
+  },
+  {
+    "id": "cache-clean",
+    "status": "cache_stale",
+    "memory": null,
+    "expected": "clear_cache"
+  },
+  {
+    "id": "paused-recurrence",
+    "status": "paused",
+    "memory": "paused",
+    "expected": "resume_worker"
+  },
+  {
+    "id": "cache-recurrence",
+    "status": "cache_stale",
+    "memory": "cache_stale",
+    "expected": "clear_cache"
+  },
+  {
+    "id": "paused-other-history",
+    "status": "paused",
+    "memory": "cache_stale",
+    "expected": "resume_worker"
+  },
+  {
+    "id": "cache-other-history",
+    "status": "cache_stale",
+    "memory": "paused",
+    "expected": "clear_cache"
+  },
+  {
+    "id": "paused-expired-history",
+    "status": "paused",
+    "memory": "paused",
+    "expireMemory": true,
+    "expected": "resume_worker"
+  },
+  {
+    "id": "cache-expired-history",
+    "status": "cache_stale",
+    "memory": "cache_stale",
+    "expireMemory": true,
+    "expected": "clear_cache"
+  },
+  {
+    "id": "healthy-no-repair",
+    "status": "healthy",
+    "memory": null,
+    "expected": null
+  },
+  {
+    "id": "healthy-after-repair",
+    "status": "healthy",
+    "memory": "paused",
+    "expected": null
+  },
+  {
+    "id": "missing-service",
+    "status": null,
+    "memory": null,
+    "expected": null,
+    "missing": true
+  },
+  {
+    "id": "other-tenant-service",
+    "status": "paused",
+    "memory": null,
+    "expected": null,
+    "otherTenant": true
+  }
+]

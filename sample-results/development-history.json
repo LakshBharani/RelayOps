@@ -1,0 +1,17 @@
+{
+  "small_model": "Qwen3:1.7b repeatedly omitted required proposal arguments; adding real reasoning_effort none reduced latency but did not fix tool-argument failures. Rejected development configuration; final uses4BInstruct.",
+  "thinking_model": "qwen3:4b points to thinking-only variant; valid development proposal took69s. Selected distinct4b-instruct tag before final cases.",
+  "same_session_restart": "Installed EVE1.9 returnedHTTP503 after restart; actual runtime was in-process. Product was changed before final testing to own SQLite application checkpoint reconciliation in a new agent session.",
+  "passing_development_checkpoint_smoke": {
+    "checkpointRecovered": true,
+    "sameSessionContinued": false,
+    "postCommitCalls": [
+      "inspect_incident",
+      "execute_repair",
+      "inspect_service",
+      "remember_resolution"
+    ],
+    "memoryRecalledInNewSessionAfterMcpRestart": true
+  },
+  "final_replication": "Final strict recovery replication preserved in recovery.json failed post-execution verification/memory steps despite checkpoint recovery and one approved effect. Do not present the passing development smoke as the final model reliability result."
+}
