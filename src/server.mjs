@@ -65,6 +65,12 @@ function mcp(principal) {
       }
     });
   register(
+    "inspect_incident",
+    "Rehydrate a persistent incident checkpoint by the exact incident ID. Scoped to the authenticated tenant and requester. Read this before proposing or resuming a repair.",
+    { incidentId: id },
+    ({ incidentId }) => store.inspectIncident(principal, incidentId),
+  );
+  register(
     "inspect_service",
     "Inspect a simulated worker status and current version.",
     { service: id },

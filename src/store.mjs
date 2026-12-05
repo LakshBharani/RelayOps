@@ -352,6 +352,45 @@ export class Store {
     this.log(p, "memory.recalled", { service, count: rows.length });
     return { service, currentStatus: target.status, memories: rows };
   }
+  inspectIncident(p, incidentId) {
+    this.requireAgent(p);
+    if (!identifier(incidentId))
+      fail("invalid_incident", "Invalid incident identifier.", 400);
+    return this.transaction(() => {
+      const row = this.db
+        .prepare(
+          "SELECT * FROM proposals WHERE tenant=? AND requester=? AND key=?",
+        )
+        .get(p.tenant, p.subject, incidentId);
+      if (!row) return { incidentId, found: false };
+      const saved = this.db
+        .prepare("SELECT result FROM effects WHERE proposal=? AND tenant=?")
+        .get(row.id, p.tenant);
+      const current = this.inspect(p, row.service);
+      const status = saved
+        ? "completed"
+        : row.expires <= this.clock()
+          ? "expired"
+          : current.version !== row.version
+            ? "stale"
+            : row.approved_by
+              ? "approved"
+              : "approval_required";
+      this.log(p, "incident.inspected", {
+        incidentId,
+        proposalId: row.id,
+        status,
+      });
+      return {
+        incidentId,
+        found: true,
+        ...this.publicProposal(row),
+        status,
+        effect: saved ? JSON.parse(saved.result) : null,
+        currentService: current,
+      };
+    });
+  }
   proposals(p) {
     this.requireOperator(p);
     return this.db

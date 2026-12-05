@@ -6,7 +6,7 @@ const local = createOpenAICompatible({
   includeUsage: true,
 });
 export default defineAgent({
-  model: local(process.env.RELAYOPS_MODEL ?? "qwen3:1.7b"),
+  model: local(process.env.RELAYOPS_MODEL ?? "qwen3:4b-instruct"),
   modelContextWindowTokens: 16384,
   modelOptions: { providerOptions: { local: { reasoningEffort: "none" } } },
   defaultTools: false,
@@ -16,5 +16,4 @@ export default defineAgent({
       window.inputTokens >= 80000 || window.outputTokens >= 8000,
     sessionTimeoutMs: 86400_000,
   },
-  experimental: { workflow: { modelCallsPerStep: 1, retention: "default" } },
 });

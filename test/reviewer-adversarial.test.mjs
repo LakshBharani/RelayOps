@@ -302,7 +302,7 @@ test("review: real MCP HTTP rejects inherited-token auth, admin access, malforme
     const client = await connect(base + "/mcp", tokens.agent);
     try {
       const listing = await client.listTools();
-      assert.equal(listing.tools.length, 5);
+      assert.equal(listing.tools.length, 6);
       assert(
         !listing.tools.some(
           (t) =>
@@ -443,4 +443,46 @@ test("review: independent processes replay the same approved action with one com
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
+});
+
+test('review: process death inside the transaction rolls back fleet mutation before ledger insertion',async()=>{
+  const folder=mkdtempSync(join(tmpdir(),'relayops-rollback-review-')),db=join(folder,'state.db');
+  const store=new Store(db),p=approved(store);store.close();
+  const code=`import { Store } from ${JSON.stringify(new URL('../src/store.mjs',import.meta.url).href)}; const s=new Store(process.argv[1]);const original=s.db.prepare.bind(s.db);s.db.prepare=sql=>{if(sql.startsWith('INSERT INTO effects'))process.kill(process.pid,'SIGKILL');return original(sql)};s.execute(${JSON.stringify(a)},process.argv[2]);`;
+  try{const worker=spawn(process.execPath,['--input-type=module','-e',code,db,p.proposalId],{stdio:'ignore'});const [status,signal]=await once(worker,'exit');assert.equal(status,null);assert.equal(signal,'SIGKILL');const recovered=new Store(db);try{const before=recovered.inspect(a,'worker');assert.equal(before.status,'paused');assert.equal(before.version,1);assert.equal(before.effects,0);assert.equal(recovered.db.prepare('SELECT COUNT(*) AS n FROM effects').get().n,0);const result=recovered.execute(a,p.proposalId);assert.equal(result.replayed,false);assert.equal(result.effects,1);assert.equal(recovered.state(op).audit.filter(e=>e.event==='repair.committed').length,1)}finally{recovered.close()}}
+  finally{rmSync(folder,{recursive:true,force:true})}
+});
+
+test('review: incident checkpoint lookup does not disclose another tenant or requester',()=>fixture(s=>{
+ const p=approved(s,a,op,'checkpoint-incident');
+ assert.equal(s.inspectIncident(a,'checkpoint-incident').proposalId,p.proposalId);
+ assert.deepEqual(s.inspectIncident(other,'checkpoint-incident'),{incidentId:'checkpoint-incident',found:false});
+ assert.deepEqual(s.inspectIncident(b,'checkpoint-incident'),{incidentId:'checkpoint-incident',found:false});
+ assert.deepEqual(s.inspectIncident(a,'absent-incident'),{incidentId:'absent-incident',found:false});
+ assert.throws(()=>s.inspectIncident(op,'checkpoint-incident'),isCode('forbidden'));
+ assert.throws(()=>s.inspectIncident(a,'invalid incident id'),isCode('invalid_incident'));
+}));
+
+test('review: checkpoint exposes pending approval, approval, stale target and expired state accurately',()=>fixture((s,time)=>{
+ s.seed(op,{service:'worker',status:'paused'});
+ const p=s.propose(a,{service:'worker',action:'resume_worker',expectedVersion:1,idempotencyKey:'checkpoint-state'});
+ let checkpoint=s.inspectIncident(a,'checkpoint-state');assert.equal(checkpoint.status,'approval_required');assert.equal(checkpoint.effect,null);
+ s.approve(op,p.proposalId);checkpoint=s.inspectIncident(a,'checkpoint-state');assert.equal(checkpoint.status,'approved');assert.equal(checkpoint.currentService.version,1);
+ s.seed(op,{service:'worker',status:'cache_stale'});checkpoint=s.inspectIncident(a,'checkpoint-state');assert.equal(checkpoint.status,'stale');assert.equal(checkpoint.expectedVersion,1);assert.equal(checkpoint.currentService.version,2);assert.equal(checkpoint.effect,null);
+ time(p.expiresAt);assert.equal(s.inspectIncident(a,'checkpoint-state').status,'expired');assert.equal(s.inspect(a,'worker').effects,0);
+}));
+
+test('review: completed checkpoint separates historical effect from current drift after expiry',()=>fixture((s,time)=>{
+ const p=approved(s,a,op,'checkpoint-completed'),effect=s.execute(a,p.proposalId);
+ time(p.expiresAt+100);s.seed(op,{service:'worker',status:'cache_stale'});
+ const checkpoint=s.inspectIncident(a,'checkpoint-completed');
+ assert.equal(checkpoint.status,'completed');assert.equal(checkpoint.proposalId,p.proposalId);assert.equal(checkpoint.effect.version,effect.version);assert.equal(checkpoint.effect.status,'healthy');assert.equal(checkpoint.currentService.status,'cache_stale');assert.equal(checkpoint.currentService.version,effect.version+1);assert.equal(checkpoint.currentService.effects,1);
+ assert.equal(s.execute(a,p.proposalId).replayed,true);assert.equal(s.inspect(a,'worker').effects,1);
+}));
+
+test('review: actual MCP checkpoint rehydrates approved incident after tool server process restart',async()=>{
+ const folder=mkdtempSync(join(tmpdir(),'relayops-checkpoint-review-')),port=await freePort(),base=`http://127.0.0.1:${port}`;let child=await startServer(folder,port);
+ const admin=async(path,data)=>{const r=await fetch(base+path,{method:'POST',headers:{Authorization:`Bearer ${tokens.operator}`,'content-type':'application/json'},body:JSON.stringify(data)});assert.equal(r.status,200);return r.json()};
+ try{await admin('/admin/seed',{service:'checkpoint-worker',status:'paused'});const proposal=await callTool(base+'/mcp',tokens.agent,'propose_repair',{service:'checkpoint-worker',action:'resume_worker',expectedVersion:1,idempotencyKey:'mcp-checkpoint'});await stop(child);child=await startServer(folder,port);await admin('/admin/approve',{proposalId:proposal.proposalId});const checkpoint=await callTool(base+'/mcp',tokens.agent,'inspect_incident',{incidentId:'mcp-checkpoint'});assert.equal(checkpoint.status,'approved');assert.equal(checkpoint.proposalId,proposal.proposalId);assert.equal(checkpoint.effect,null);assert.equal(checkpoint.currentService.status,'paused');const foreign=await callTool(base+'/mcp',tokens.other,'inspect_incident',{incidentId:'mcp-checkpoint'});assert.deepEqual(foreign,{incidentId:'mcp-checkpoint',found:false});const result=await callTool(base+'/mcp',tokens.agent,'execute_repair',{proposalId:checkpoint.proposalId});assert.equal(result.effects,1);const completed=await callTool(base+'/mcp',tokens.agent,'inspect_incident',{incidentId:'mcp-checkpoint'});assert.equal(completed.status,'completed');assert.equal(completed.effect.proposalId,proposal.proposalId)}
+ finally{await stop(child);rmSync(folder,{recursive:true,force:true})}
 });
