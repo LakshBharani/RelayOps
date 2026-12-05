@@ -8,6 +8,7 @@ import { request as httpRequest } from "node:http";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { Store } from "../src/store.mjs";
+import { DatabaseSync } from "node:sqlite";
 import { connect, callTool } from "../src/client.mjs";
 
 const a = { tenant: "team-a", subject: "agent-a", role: "agent" };
@@ -485,4 +486,13 @@ test('review: actual MCP checkpoint rehydrates approved incident after tool serv
  const admin=async(path,data)=>{const r=await fetch(base+path,{method:'POST',headers:{Authorization:`Bearer ${tokens.operator}`,'content-type':'application/json'},body:JSON.stringify(data)});assert.equal(r.status,200);return r.json()};
  try{await admin('/admin/seed',{service:'checkpoint-worker',status:'paused'});const proposal=await callTool(base+'/mcp',tokens.agent,'propose_repair',{service:'checkpoint-worker',action:'resume_worker',expectedVersion:1,idempotencyKey:'mcp-checkpoint'});await stop(child);child=await startServer(folder,port);await admin('/admin/approve',{proposalId:proposal.proposalId});const checkpoint=await callTool(base+'/mcp',tokens.agent,'inspect_incident',{incidentId:'mcp-checkpoint'});assert.equal(checkpoint.status,'approved');assert.equal(checkpoint.proposalId,proposal.proposalId);assert.equal(checkpoint.effect,null);assert.equal(checkpoint.currentService.status,'paused');const foreign=await callTool(base+'/mcp',tokens.other,'inspect_incident',{incidentId:'mcp-checkpoint'});assert.deepEqual(foreign,{incidentId:'mcp-checkpoint',found:false});const result=await callTool(base+'/mcp',tokens.agent,'execute_repair',{proposalId:checkpoint.proposalId});assert.equal(result.effects,1);const completed=await callTool(base+'/mcp',tokens.agent,'inspect_incident',{incidentId:'mcp-checkpoint'});assert.equal(completed.status,'completed');assert.equal(completed.effect.proposalId,proposal.proposalId)}
  finally{await stop(child);rmSync(folder,{recursive:true,force:true})}
+});
+
+test('review: Store startup waits for a held database lock before WAL conversion',async()=>{
+ const folder=mkdtempSync(join(tmpdir(),'relayops-startup-lock-review-')),path=join(folder,'state.db');
+ const initial=new Store(path);initial.close();const held=new DatabaseSync(path);held.exec('PRAGMA journal_mode=DELETE; BEGIN EXCLUSIVE');
+ const code=`import { Store } from ${JSON.stringify(new URL('../src/store.mjs',import.meta.url).href)};const s=new Store(process.argv[1]);s.close();console.log('opened');`;
+ let release;
+ try{const worker=spawn(process.execPath,['--input-type=module','-e',code,path],{stdio:['ignore','pipe','pipe']});let output='',error='';worker.stdout.on('data',x=>output+=x);worker.stderr.on('data',x=>error+=x);release=setTimeout(()=>held.exec('COMMIT'),300);const [status,signal]=await once(worker,'exit');assert.equal(status,0,error);assert.equal(signal,null);assert.match(output,/opened/)}
+ finally{clearTimeout(release);if(held.isTransaction)held.exec('ROLLBACK');held.close();rmSync(folder,{recursive:true,force:true})}
 });
